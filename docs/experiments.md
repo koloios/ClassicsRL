@@ -6,6 +6,31 @@ versions, and recovery boundaries. Exact machine details, absolute storage paths
 and private development revision links are withheld. Unredacted originals remain private.
 Models, replay, and recordings stay outside the repository.
 
+## DQN repeatability across training seeds
+
+Vanilla DQN used the same 2M-step recipe and five validation seeds for training
+seeds 3, 4, and 5. Each trial selected its checkpoint by validation mean and
+locked the selection before evaluating on 50 fresh full games.
+
+| Training seed | Selected step | Validation mean | Held-out mean | Wins / 50 | Recovery |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 3 | 1,850,000 | +12.0 | +12.42 | 49 | Uninterrupted |
+| 4 | 1,800,000 | +7.6 | +6.08 | 47 | Resumed at 1.4M |
+| 5 | 1,900,000 | +14.6 | +12.88 | 50 | Uninterrupted |
+
+All three trials cleared 80% wins. Two cleared the mean-return target of above
++10. The held-out seeds differed across trials, and seed 4 had a recovery
+boundary. These differences limit what the score gap says about training seeds.
+
+![Pong DQN validation curves for training seeds 3, 4, and 5](figures/pong-dqn-repeatability.png)
+
+Seed 5 finished 480,001 updates on one runtime and saved a verified final
+snapshot. The resumable evaluator scored the locked checkpoint and random
+actions on seeds 17,000,000–17,000,049. The random mean was −20.42 with zero
+wins. All 100 games ended naturally. The
+[verified report](experiments/dqn-repeatability-seed-5.json) includes all
+40 validation evaluations and individual held-out returns.
+
 ## DQN repeatability: training seed 4
 
 Seed 4 completed 2,000,000 agent steps and 480,001 updates with the seed-3
@@ -28,8 +53,6 @@ Seed 4 cleared the 80% win-rate target with 94% and fell short of the return
 target of strictly above +10. Seed 3 cleared both targets (+12.42, 49/50 wins).
 Seed 4 used a fresh test set and a different recovery history, so this trial
 measures performance on a new run and cannot isolate the cause of the gap.
-
-![Pong validation curves for DQN training seeds 3 and 4](figures/pong-dqn-seeds-3-4.png)
 
 The [verified report](experiments/dqn-repeatability-seed-4.json) includes the 40
 validation evaluations, checkpoint selection, recovery boundary, and individual
