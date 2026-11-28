@@ -103,6 +103,49 @@ def test_heldout_resume_matches_uninterrupted_games(
         assert left == right
 
 
+def test_heldout_requires_matching_runtime_between_policies(
+    heldout_run, monkeypatch, pixel_env_factory
+):
+    module, run = heldout_run
+    command = [str(run), "--device", "cpu", "--episodes", "2", "--seed", "90", "--label", "pair"]
+    runtime_metadata = module.runtime_metadata
+    policies = []
+    paused = True
+
+    def evaluate_policy(*args, **kwargs):
+        policy = kwargs["policy"]
+        policies.append(policy)
+        if paused and policy == "random":
+            raise KeyboardInterrupt
+        return evaluate(*args, **kwargs, env_factory=pixel_env_factory)
+
+    def changed_runtime(device):
+        runtime = runtime_metadata(device)
+        runtime["dependencies"]["gymnasium"] = "different-version"
+        return runtime
+
+    monkeypatch.setattr(module, "evaluate", evaluate_policy)
+    with pytest.raises(KeyboardInterrupt):
+        module.main(command)
+    assert policies == ["greedy", "random"]
+    paused = False
+    policies.clear()
+
+    monkeypatch.setattr(module, "runtime_metadata", changed_runtime)
+    with pytest.raises(ValueError, match="different dependencies"):
+        module.main(command)
+    assert policies == []
+
+    monkeypatch.setattr(module, "runtime_metadata", runtime_metadata)
+    module.main(command)
+    assert policies == ["random"]
+
+    policies.clear()
+    monkeypatch.setattr(module, "runtime_metadata", changed_runtime)
+    module.main(command)
+    assert policies == []
+
+
 def test_validation_selection_respects_protocol_budget_and_latest_tie():
     def row(step, score, environment="full", policy="greedy"):
         return dict(agent_steps=step, mean_return=score, environment=environment, policy=policy)

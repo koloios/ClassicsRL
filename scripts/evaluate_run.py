@@ -46,6 +46,27 @@ def lock_selection(run, lock, metadata, budget, seeds, folders):
     }, True
 
 
+def check_pair_runtime(folders, runtime):
+    """Require matching provenance for saved and newly evaluated games."""
+    recorded = []
+    pending = False
+    for folder in folders:
+        saved = folder / "evaluation.json"
+        if not saved.exists():
+            pending = True
+            saved = folder / "progress.json"
+        if saved.exists():
+            recorded.append(read_json(saved)["runtime"])
+    if pending:
+        recorded.append(runtime)
+    for candidate in recorded[1:]:
+        for key in ("device", "python", "dependencies", "source_sha256"):
+            if candidate[key] != recorded[0][key]:
+                raise ValueError(
+                    f"locked evaluation uses different {key}. Match the original runtime."
+                )
+
+
 def test_policy(network, config, device, policy, folder, identity, runtime):
     folder.mkdir(parents=True, exist_ok=True)
     final = folder / "evaluation.json"
@@ -71,9 +92,6 @@ def test_policy(network, config, device, policy, folder, identity, runtime):
             or saved.get("environment") != protocol(config)
         ):
             raise ValueError(f"saved {policy} progress does not match the locked evaluation")
-        for key in ("device", "python", "dependencies", "source_sha256"):
-            if saved["runtime"][key] != runtime[key]:
-                raise ValueError(f"cannot resume {policy} evaluation with changed {key}")
         runtime = saved["runtime"]
         episodes = saved["episodes"]
 
@@ -166,6 +184,7 @@ def evaluate_run(args):
         "implementation": metadata.get("implementation", "classicsrl.DQN"),
     }
     runtime = runtime_metadata(device)
+    check_pair_runtime(folders, runtime)
     for policy, folder in zip(policies, folders, strict=True):
         result = test_policy(network, config, device, policy, folder, identity, runtime)
         print(policy, result["mean_return"], "wins", result["full_game_wins"], flush=True)
