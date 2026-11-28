@@ -27,6 +27,12 @@ def select_validation(rows, environment, completed_steps):
     return max(eligible, key=lambda row: (row["mean_return"], row["agent_steps"]))
 
 
+def full_game_wins(env_id, episodes):
+    if env_id == "ALE/Pong-v5":
+        return sum(episode["terminated"] and episode["return"] > 0 for episode in episodes)
+    return None
+
+
 def evaluate(
     network,
     config,

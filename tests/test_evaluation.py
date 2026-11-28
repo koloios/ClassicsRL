@@ -9,7 +9,17 @@ import pytest
 from classicsrl.artifacts import append_json, create_run, save_checkpoint
 from classicsrl.config import Config
 from classicsrl.dqn import QNetwork
-from classicsrl.evaluation import evaluate, select_validation
+from classicsrl.evaluation import evaluate, full_game_wins, select_validation
+
+
+def test_positive_returns_are_wins_only_for_completed_pong_games():
+    episodes = [
+        {"terminated": True, "return": 2.0},
+        {"terminated": False, "return": 2.0},
+        {"terminated": True, "return": -2.0},
+    ]
+    assert full_game_wins("ALE/Pong-v5", episodes) == 1
+    assert full_game_wins("ALE/Breakout-v5", episodes) is None
 
 
 @pytest.fixture

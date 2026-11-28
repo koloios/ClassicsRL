@@ -33,6 +33,21 @@ uv run --locked --extra atari classicsrl train \
 
 The short smoke run checks the pipeline; it is not a trained Pong agent.
 
+## Running the Breakout smoke test
+
+The same Atari extra supplies [ALE Breakout](https://ale.farama.org/environments/breakout/).
+Run 256 CPU agent steps to check Breakout preprocessing, learning updates, and
+checkpoint creation.
+
+```sh
+uv run --locked --extra atari classicsrl train \
+  --config configs/breakout-smoke.toml --run runs/breakout-smoke
+```
+
+Open the run in the dashboard and use **Record a preview** to inspect the
+original game frames and action values. Breakout uses per-game scores and
+time-limit counts. The brief smoke run checks the pipeline.
+
 ## Working without game content
 
 The core package, ordinary tests, diagnostics on your own trusted artifacts, and
