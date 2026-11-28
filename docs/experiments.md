@@ -6,6 +6,35 @@ versions, and recovery boundaries. Exact machine details, absolute storage paths
 and private development revision links are withheld. Unredacted originals remain private.
 Models, replay, and recordings stay outside the repository.
 
+## DQN repeatability: training seed 4
+
+Seed 4 completed 2,000,000 agent steps and 480,001 updates with the seed-3
+vanilla DQN settings, source revision, and dependency versions. After a Colab
+interruption, training restored replay, weights, optimizer, counters, and RNG
+state from a verified 1.4M-step snapshot and started a fresh emulator episode.
+The final training snapshot was verified after saving.
+
+Validation used the same five seeds as seed 3, every 50k steps. The best
+validation mean was +7.6 at 1.8M steps. That checkpoint was locked before
+testing on 50 fresh seeds (16,000,000–16,000,049), shared by the greedy agent
+and the random baseline.
+
+| Policy | Test mean | Wins / 50 | Truncations |
+| --- | ---: | ---: | ---: |
+| DQN | +6.08 | 47 | 0 |
+| Random actions | −20.34 | 0 | 0 |
+
+Seed 4 cleared the 80% win-rate target with 94% and fell short of the return
+target of strictly above +10. Seed 3 cleared both targets (+12.42, 49/50 wins).
+Seed 4 used a fresh test set and a different recovery history, so this trial
+measures performance on a new run and cannot isolate the cause of the gap.
+
+![Pong validation curves for DQN training seeds 3 and 4](figures/pong-dqn-seeds-3-4.png)
+
+The [verified report](experiments/dqn-repeatability-seed-4.json) includes the 40
+validation evaluations, checkpoint selection, recovery boundary, and individual
+returns for all 100 held-out games.
+
 ## DQN and Double DQN: training seed 3
 
 Both agents completed 2,000,000 agent steps and 480,001 updates using

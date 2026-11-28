@@ -22,9 +22,10 @@ Double DQN recovered from a 1.1M-step snapshot after a Colab runtime loss:
 | Double DQN | +11.76 | 50/50 |
 | Random actions | -20.30 | 0/50 |
 
-All test games ended naturally. Both policies won most games for this seed;
-additional training seeds are needed to assess repeatability. The differing
-recovery histories limit algorithm comparisons. Vanilla DQN remains the default.
+Both policies won most games for seed 3. In a separate run with the same DQN
+settings, seed 4 averaged +6.08 and won 47/50 fresh games, below the mean-return
+target of +10. Seed 4 resumed from a verified 1.4M-step snapshot. The different
+recovery histories limit comparisons across runs. Vanilla DQN remains the default.
 See the [experiments](docs/experiments.md) for learning curves, raw results,
 methods, and earlier trials.
 
