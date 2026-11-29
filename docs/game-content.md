@@ -48,6 +48,26 @@ Open the run in the dashboard and use **Record a preview** to inspect the
 original game frames and action values. Breakout uses per-game scores and
 time-limit counts. The brief smoke run checks the pipeline.
 
+### Local Breakout baseline
+
+The baseline trains for 100,000 agent steps on CPU and caps episodes at 3,000
+steps. It uses three fixed validation seeds starting at 20,000,000. The
+evaluator locks the best validation checkpoint and compares the greedy policy
+with random actions on 12 fresh seeds starting at 21,000,000.
+
+```sh
+uv run --locked --extra atari classicsrl train \
+  --config configs/breakout.toml --run runs/breakout-baseline
+uv run --locked --extra atari python scripts/evaluate_run.py runs/breakout-baseline \
+  --device cpu --episodes 12 --seed 21000000 --label breakout-baseline
+```
+
+The two evaluation files report return, episode termination, and post-loss
+serve opportunities. Each opportunity records the step of a life loss from
+which play can continue and the first subsequent `FIRE` request, if observed.
+The median delay uses requests observed during the episode. Sticky actions
+can affect when the emulator applies a request.
+
 ## Working without game content
 
 The core package, ordinary tests, diagnostics on your own trusted artifacts, and

@@ -3,6 +3,7 @@
 import math
 import uuid
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 
@@ -31,6 +32,42 @@ def full_game_wins(env_id, episodes):
     if env_id == "ALE/Pong-v5":
         return sum(episode["terminated"] and episode["return"] > 0 for episode in episodes)
     return None
+
+
+class BreakoutServeTracker:
+    """Observe FIRE requests after life loss without changing game actions."""
+
+    def __init__(self, ale, fire_action):
+        self.ale = ale
+        self.fire_action = fire_action
+        self.lives = ale.lives()
+        self.opportunities = []
+        self.pending = None
+
+    def observe(self, action, step, ended):
+        if self.pending is not None and action == self.fire_action:
+            self.pending["first_fire_step"] = step
+            self.pending = None
+        lives = self.ale.lives()
+        if lives < self.lives and not ended:
+            self.pending = {"life_loss_step": step, "first_fire_step": None}
+            self.opportunities.append(self.pending)
+        self.lives = lives
+
+
+def breakout_serve_summary(episodes):
+    opportunities = [entry for episode in episodes for entry in episode["serve_opportunities"]]
+    delays = [
+        entry["first_fire_step"] - entry["life_loss_step"]
+        for entry in opportunities
+        if entry["first_fire_step"] is not None
+    ]
+    return {
+        "opportunities": len(opportunities),
+        "fire_observed": len(delays),
+        "no_fire_observed": len(opportunities) - len(delays),
+        "median_fire_delay_steps": median(delays) if delays else None,
+    }
 
 
 def evaluate(
@@ -80,12 +117,18 @@ def evaluate(
         if hasattr(env.unwrapped, "get_action_meanings")
         else [str(index) for index in range(env.action_space.n)]
     )
+    breakout = config.env_id == "ALE/Breakout-v5"
     was_training = network.training
     network.eval()
     try:
         for number, seed in enumerate(seeds[len(results) :], start=len(results)):
             rng = np.random.default_rng(seed)
             observation, _ = env.reset(seed=seed)
+            serves = (
+                BreakoutServeTracker(env.unwrapped.ale, action_names.index("FIRE"))
+                if breakout
+                else None
+            )
             score, steps = 0.0, 0
             writer = None
             video_path = None
@@ -123,6 +166,8 @@ def evaluate(
                         )
                     score += float(reward)
                     steps += 1
+                    if serves is not None:
+                        serves.observe(action, steps, terminated or truncated)
                     if terminated or truncated:
                         if writer is not None:
                             writer.append_data(env.render())
@@ -130,16 +175,17 @@ def evaluate(
             finally:
                 if writer is not None:
                     writer.close()
-            results.append(
-                {
-                    "seed": int(seed),
-                    "return": score,
-                    "length": steps,
-                    "terminated": bool(terminated),
-                    "truncated": bool(truncated),
-                    "video": video_path.name if video_path else None,
-                }
-            )
+            episode = {
+                "seed": int(seed),
+                "return": score,
+                "length": steps,
+                "terminated": bool(terminated),
+                "truncated": bool(truncated),
+                "video": video_path.name if video_path else None,
+            }
+            if serves is not None:
+                episode["serve_opportunities"] = serves.opportunities
+            results.append(episode)
             if on_episode is not None:
                 on_episode(results[-1])
     finally:
@@ -154,6 +200,8 @@ def evaluate(
         "environment": protocol(config),
         "action_names": action_names,
     }
+    if breakout and all("serve_opportunities" in episode for episode in results):
+        summary["breakout_serve_summary"] = breakout_serve_summary(results)
     if record_dir is not None:
         write_json(record_dir / "evaluation.json", summary)
     return summary

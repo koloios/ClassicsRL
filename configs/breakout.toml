@@ -1,0 +1,10 @@
+# Local DQN baseline with a bounded evaluation budget.
+env_id = "ALE/Breakout-v5"
+device = "cpu"
+total_steps = 100000
+exploration_steps = 75000
+max_episode_steps = 3000
+eval_every = 25000
+eval_episodes = 3
+eval_seed = 20000000
+snapshot_every = 50000
