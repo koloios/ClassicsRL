@@ -1,0 +1,5231 @@
+{
+  "schema_version": 1,
+  "trial_plan": {
+    "source_revision": "853395759224177bd55658694bd5fa898f85ae30",
+    "evaluator_revision": "70b8340046c7216a6220d92b7edbefb20453096b",
+    "experiment": "Seed-5 repeatability check of the seed-3 vanilla DQN recipe",
+    "config": {
+      "env_id": "ALE/Pong-v5",
+      "seed": 5,
+      "device": "cuda",
+      "torch_threads": 4,
+      "total_steps": 2000000,
+      "replay_capacity": 100000,
+      "batch_size": 32,
+      "learning_starts": 80000,
+      "train_every": 4,
+      "target_update_every": 1000,
+      "learning_rate": 0.0001,
+      "gamma": 0.99,
+      "double_dqn": false,
+      "max_grad_norm": 10.0,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.01,
+      "exploration_steps": 1000000,
+      "frame_skip": 4,
+      "noop_max": 30,
+      "sticky_action_probability": 0.25,
+      "fire_on_reset": true,
+      "max_episode_steps": 27000,
+      "eval_every": 50000,
+      "eval_episodes": 5,
+      "eval_seed": 14000000,
+      "checkpoint_every": 25000,
+      "snapshot_every": 100000,
+      "log_every": 1000
+    },
+    "runtime": {
+      "dirty": null,
+      "source_sha256": {
+        "artifacts.py": "2af1ec8709b3755939d67f75832e69669eec3c196d3e687c72dc10b3144e97fd",
+        "evaluation.py": "fa15633d82928d4e840f637babfc577197da4551b596a3217b6b2eb182dbd0dc",
+        "config.py": "b69e38c646a33cafa8393681bbfa59191e931ae06dc137bd8eb010595a229f12",
+        "training.py": "fdca57da3367c99e9c189f48ff1373c8c31b04ade4dab981e447c3634d92f10d",
+        "dashboard.py": "9169f647472bdae8a2258324957d7b516726ff198fdec2d6c4292ddf0c1230f8",
+        "envs.py": "d6a726efd0b6c04abaad70700d139dd9f1891549149be6b78af88f9633bbeeef",
+        "replay.py": "1ff8065b4475f1bbeee7af72e5e9a63d6cc56ebba11052bf411685114f7e7599",
+        "diagnostics.py": "e064de40031749c5f277b69dc4c961fea2863521c7403ababda9b1cbd52c3edc",
+        "dqn.py": "ebf2778092ccc0f59324de0f1f71a070e72e5a509810aab7dcbd18acd86b3320",
+        "__init__.py": "17a69d1eb303d214982eefabc8025ead5f21502438a2217b012253614c8b7a80",
+        "cli.py": "2f88558bdb871240285ee06d4acf5b4d4bcbc5bd891db8ce9597e378fdce74b2"
+      },
+      "dependencies": {
+        "classicsrl": "0.1.0",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "gymnasium": "1.4.0",
+        "ale-py": "0.12.1",
+        "opencv-python-headless": "4.14.0.94"
+      },
+      "python": "3.13.16",
+      "device": "cuda"
+    },
+    "torch_flags": {
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false
+    },
+    "selection_rule": "Highest matching 5-game validation mean; latest checkpoint wins ties",
+    "test_seeds": [
+      17000000,
+      17000001,
+      17000002,
+      17000003,
+      17000004,
+      17000005,
+      17000006,
+      17000007,
+      17000008,
+      17000009,
+      17000010,
+      17000011,
+      17000012,
+      17000013,
+      17000014,
+      17000015,
+      17000016,
+      17000017,
+      17000018,
+      17000019,
+      17000020,
+      17000021,
+      17000022,
+      17000023,
+      17000024,
+      17000025,
+      17000026,
+      17000027,
+      17000028,
+      17000029,
+      17000030,
+      17000031,
+      17000032,
+      17000033,
+      17000034,
+      17000035,
+      17000036,
+      17000037,
+      17000038,
+      17000039,
+      17000040,
+      17000041,
+      17000042,
+      17000043,
+      17000044,
+      17000045,
+      17000046,
+      17000047,
+      17000048,
+      17000049
+    ],
+    "target": {
+      "mean_return_strictly_above": 10,
+      "minimum_full_game_win_fraction": 0.8
+    }
+  },
+  "runs": [
+    {
+      "name": "pong-seed-5",
+      "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc",
+      "implementation": "classicsrl.DQN",
+      "config": {
+        "env_id": "ALE/Pong-v5",
+        "seed": 5,
+        "device": "cuda",
+        "torch_threads": 4,
+        "total_steps": 2000000,
+        "replay_capacity": 100000,
+        "batch_size": 32,
+        "learning_starts": 80000,
+        "train_every": 4,
+        "target_update_every": 1000,
+        "learning_rate": 0.0001,
+        "gamma": 0.99,
+        "double_dqn": false,
+        "max_grad_norm": 10.0,
+        "epsilon_start": 1.0,
+        "epsilon_end": 0.01,
+        "exploration_steps": 1000000,
+        "frame_skip": 4,
+        "noop_max": 30,
+        "sticky_action_probability": 0.25,
+        "fire_on_reset": true,
+        "max_episode_steps": 27000,
+        "eval_every": 50000,
+        "eval_episodes": 5,
+        "eval_seed": 14000000,
+        "checkpoint_every": 25000,
+        "snapshot_every": 100000,
+        "log_every": 1000
+      },
+      "training_segments": [
+        {
+          "schema_version": 1,
+          "segment_id": "ab853f8186c645ad925ee614a4827e15",
+          "event": "start",
+          "config": {
+            "env_id": "ALE/Pong-v5",
+            "seed": 5,
+            "device": "cuda",
+            "torch_threads": 4,
+            "total_steps": 2000000,
+            "replay_capacity": 100000,
+            "batch_size": 32,
+            "learning_starts": 80000,
+            "train_every": 4,
+            "target_update_every": 1000,
+            "learning_rate": 0.0001,
+            "gamma": 0.99,
+            "double_dqn": false,
+            "max_grad_norm": 10.0,
+            "epsilon_start": 1.0,
+            "epsilon_end": 0.01,
+            "exploration_steps": 1000000,
+            "frame_skip": 4,
+            "noop_max": 30,
+            "sticky_action_probability": 0.25,
+            "fire_on_reset": true,
+            "max_episode_steps": 27000,
+            "eval_every": 50000,
+            "eval_episodes": 5,
+            "eval_seed": 14000000,
+            "checkpoint_every": 25000,
+            "snapshot_every": 100000,
+            "log_every": 1000
+          },
+          "device": "cuda",
+          "runtime": {
+            "dirty": null,
+            "source_sha256": {
+              "artifacts.py": "2af1ec8709b3755939d67f75832e69669eec3c196d3e687c72dc10b3144e97fd",
+              "evaluation.py": "fa15633d82928d4e840f637babfc577197da4551b596a3217b6b2eb182dbd0dc",
+              "config.py": "b69e38c646a33cafa8393681bbfa59191e931ae06dc137bd8eb010595a229f12",
+              "training.py": "fdca57da3367c99e9c189f48ff1373c8c31b04ade4dab981e447c3634d92f10d",
+              "dashboard.py": "9169f647472bdae8a2258324957d7b516726ff198fdec2d6c4292ddf0c1230f8",
+              "envs.py": "d6a726efd0b6c04abaad70700d139dd9f1891549149be6b78af88f9633bbeeef",
+              "replay.py": "1ff8065b4475f1bbeee7af72e5e9a63d6cc56ebba11052bf411685114f7e7599",
+              "diagnostics.py": "e064de40031749c5f277b69dc4c961fea2863521c7403ababda9b1cbd52c3edc",
+              "dqn.py": "ebf2778092ccc0f59324de0f1f71a070e72e5a509810aab7dcbd18acd86b3320",
+              "__init__.py": "17a69d1eb303d214982eefabc8025ead5f21502438a2217b012253614c8b7a80",
+              "cli.py": "2f88558bdb871240285ee06d4acf5b4d4bcbc5bd891db8ce9597e378fdce74b2"
+            },
+            "dependencies": {
+              "classicsrl": "0.1.0",
+              "torch": "2.14.1+cu130",
+              "numpy": "2.4.6",
+              "gymnasium": "1.4.0",
+              "ale-py": "0.12.1",
+              "opencv-python-headless": "4.14.0.94"
+            },
+            "python": "3.13.16",
+            "device": "cuda"
+          },
+          "resume_snapshot": null,
+          "agent_steps": 0,
+          "reset_seed": 5
+        }
+      ],
+      "evaluations": [
+        {
+          "schema_version": 1,
+          "evaluation_id": "feb70a55396c4abea1a5c70e4c1156c9",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -21.0,
+              "length": 757,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -21.0,
+              "length": 762,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -21.0,
+              "length": 760,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -21.0,
+              "length": 757,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -21.0,
+              "length": 758,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -21.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000050000-ab853f81.pt",
+          "agent_steps": 50000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "2cc7f5b761d64a158938a6716b98d79c",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -21.0,
+              "length": 757,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -21.0,
+              "length": 762,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -21.0,
+              "length": 760,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -21.0,
+              "length": 757,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -21.0,
+              "length": 758,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -21.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000100000-ab853f81.pt",
+          "agent_steps": 100000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "2be4d81bad044cc29abd92441a2fc800",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -21.0,
+              "length": 757,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -21.0,
+              "length": 762,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -21.0,
+              "length": 760,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -21.0,
+              "length": 757,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -21.0,
+              "length": 758,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -21.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000150000-ab853f81.pt",
+          "agent_steps": 150000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "8eaa6b4e28dc487cb025af993cd4444a",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -21.0,
+              "length": 757,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -21.0,
+              "length": 762,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -21.0,
+              "length": 760,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -21.0,
+              "length": 757,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -21.0,
+              "length": 758,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -21.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000200000-ab853f81.pt",
+          "agent_steps": 200000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "5e692f62c7754c748cbc874be798dd56",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -21.0,
+              "length": 942,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -21.0,
+              "length": 1003,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -21.0,
+              "length": 820,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -21.0,
+              "length": 880,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -21.0,
+              "length": 819,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -21.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000250000-ab853f81.pt",
+          "agent_steps": 250000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "c7f946c363e44951b574031f230f7a61",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -19.0,
+              "length": 1330,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -20.0,
+              "length": 914,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -17.0,
+              "length": 1416,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -18.0,
+              "length": 1216,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -21.0,
+              "length": 776,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -19.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000300000-ab853f81.pt",
+          "agent_steps": 300000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "001862ec6a1a4d16b03040e06a8a9a73",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -19.0,
+              "length": 1100,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -18.0,
+              "length": 2043,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -18.0,
+              "length": 2104,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -20.0,
+              "length": 1864,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -14.0,
+              "length": 2169,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -17.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000350000-ab853f81.pt",
+          "agent_steps": 350000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "ebb2920487fb48dab584685d467f99e3",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -17.0,
+              "length": 1569,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -17.0,
+              "length": 1630,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -15.0,
+              "length": 1846,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -16.0,
+              "length": 1920,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -18.0,
+              "length": 1618,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -16.6,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000400000-ab853f81.pt",
+          "agent_steps": 400000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "39e4651a65a84da58706c693f7c3c328",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -16.0,
+              "length": 1491,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -8.0,
+              "length": 2084,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -14.0,
+              "length": 1676,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -12.0,
+              "length": 1949,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -12.0,
+              "length": 1724,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -12.4,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000450000-ab853f81.pt",
+          "agent_steps": 450000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "a8eff1282711473ab0024393820e343c",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -16.0,
+              "length": 1498,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -15.0,
+              "length": 1564,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -13.0,
+              "length": 1844,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -13.0,
+              "length": 1904,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -13.0,
+              "length": 2021,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -14.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000500000-ab853f81.pt",
+          "agent_steps": 500000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "bf55e907a77a4b81b52734dd3b17aa11",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -17.0,
+              "length": 1773,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -11.0,
+              "length": 2460,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -17.0,
+              "length": 1882,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -13.0,
+              "length": 2362,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -12.0,
+              "length": 1990,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -14.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000550000-ab853f81.pt",
+          "agent_steps": 550000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "581137fc206a49c8a5cb2bf50db1b4a9",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -20.0,
+              "length": 1288,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -16.0,
+              "length": 1699,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -17.0,
+              "length": 1637,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -14.0,
+              "length": 1768,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -14.0,
+              "length": 1814,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -16.2,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000600000-ab853f81.pt",
+          "agent_steps": 600000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "895dc7c94cd64205bbb77c7b5e279f19",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -10.0,
+              "length": 3133,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -20.0,
+              "length": 1213,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -13.0,
+              "length": 2443,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -16.0,
+              "length": 2198,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -15.0,
+              "length": 2397,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -14.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000650000-ab853f81.pt",
+          "agent_steps": 650000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "cf4282f32440479abe0f14a53286bb82",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -15.0,
+              "length": 2001,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -16.0,
+              "length": 2093,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -13.0,
+              "length": 2411,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -16.0,
+              "length": 1783,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -12.0,
+              "length": 2217,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -14.4,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000700000-ab853f81.pt",
+          "agent_steps": 700000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "93deafa7fbec4ea4bffc306e266e27c5",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -13.0,
+              "length": 2125,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -8.0,
+              "length": 2298,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -18.0,
+              "length": 1568,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -19.0,
+              "length": 1462,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -5.0,
+              "length": 3344,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -12.6,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000750000-ab853f81.pt",
+          "agent_steps": 750000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "32ff29c8b13143d6a68c517682a76642",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -12.0,
+              "length": 2577,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -6.0,
+              "length": 2897,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -11.0,
+              "length": 2423,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -12.0,
+              "length": 2385,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -9.0,
+              "length": 2670,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -10.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000800000-ab853f81.pt",
+          "agent_steps": 800000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "8534ffe4f799460fb2f8dd69207bd7f2",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -18.0,
+              "length": 2188,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -7.0,
+              "length": 2710,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -13.0,
+              "length": 2740,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -14.0,
+              "length": 2301,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -6.0,
+              "length": 3211,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -11.6,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000850000-ab853f81.pt",
+          "agent_steps": 850000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "11f60439b33448f781700662977fa162",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -14.0,
+              "length": 2909,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -15.0,
+              "length": 2590,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -8.0,
+              "length": 3351,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -4.0,
+              "length": 3589,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -16.0,
+              "length": 2231,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -11.4,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000900000-ab853f81.pt",
+          "agent_steps": 900000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "b9c4ca9b0847461383cfdbe33d88ef1a",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -5.0,
+              "length": 3533,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -13.0,
+              "length": 2873,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -11.0,
+              "length": 2561,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -5.0,
+              "length": 3867,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -8.0,
+              "length": 3167,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -8.4,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000000950000-ab853f81.pt",
+          "agent_steps": 950000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "175c4fe87ce5405890f23dd32caf9597",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -3.0,
+              "length": 3424,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -1.0,
+              "length": 3666,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 2.0,
+              "length": 3641,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -5.0,
+              "length": 3173,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -2.0,
+              "length": 3280,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -1.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001000000-ab853f81.pt",
+          "agent_steps": 1000000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "77befd7525dd4b85ba329f3ff0a8eda0",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -9.0,
+              "length": 3080,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -2.0,
+              "length": 4572,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -11.0,
+              "length": 3493,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -7.0,
+              "length": 4155,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -6.0,
+              "length": 3727,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -7.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001050000-ab853f81.pt",
+          "agent_steps": 1050000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "f4d4a668161d4571951fe9fd0dc805b9",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -7.0,
+              "length": 3704,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": -1.0,
+              "length": 4292,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -6.0,
+              "length": 3916,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 2.0,
+              "length": 4268,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 8.0,
+              "length": 3755,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -0.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001100000-ab853f81.pt",
+          "agent_steps": 1100000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "cd968fa7c4e346dfae8d7ac40bc9ef57",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -3.0,
+              "length": 3894,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 5.0,
+              "length": 3528,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -7.0,
+              "length": 3207,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -3.0,
+              "length": 3711,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 4.0,
+              "length": 3444,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": -0.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001150000-ab853f81.pt",
+          "agent_steps": 1150000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "4695bc9524034f5d9fcb7c1222b1822e",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 1.0,
+              "length": 4152,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 9.0,
+              "length": 3097,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 5.0,
+              "length": 3608,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 2.0,
+              "length": 3968,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 2.0,
+              "length": 3641,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 3.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001200000-ab853f81.pt",
+          "agent_steps": 1200000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "49dc79849fc14c34b81d2ffd8747f4f6",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 2.0,
+              "length": 3641,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 9.0,
+              "length": 2956,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": -1.0,
+              "length": 3756,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 4.0,
+              "length": 3441,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 5.0,
+              "length": 3167,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 3.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001250000-ab853f81.pt",
+          "agent_steps": 1250000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "ef27ae260a91441fbb1eb919155a6a08",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 4.0,
+              "length": 3686,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 10.0,
+              "length": 2590,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 8.0,
+              "length": 2884,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -8.0,
+              "length": 3384,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": -3.0,
+              "length": 3499,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 2.2,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001300000-ab853f81.pt",
+          "agent_steps": 1300000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "50c9669dbf414b74be3d85c868dbf18e",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 4.0,
+              "length": 3275,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 11.0,
+              "length": 2892,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 1.0,
+              "length": 3422,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 5.0,
+              "length": 3379,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 12.0,
+              "length": 2562,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 6.6,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001350000-ab853f81.pt",
+          "agent_steps": 1350000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "9c47ed7ef56244d28bdae33f7ee4acfa",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 11.0,
+              "length": 2970,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 11.0,
+              "length": 2621,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 14.0,
+              "length": 2150,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 13.0,
+              "length": 2608,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 17.0,
+              "length": 2228,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 13.2,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001400000-ab853f81.pt",
+          "agent_steps": 1400000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "d7792afd0a814d7ebf44f36f19393430",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 14.0,
+              "length": 2514,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 5.0,
+              "length": 3054,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 17.0,
+              "length": 2312,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 13.0,
+              "length": 2510,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 6.0,
+              "length": 3174,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 11.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001450000-ab853f81.pt",
+          "agent_steps": 1450000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "64bf38fbc49d4fc59578b1e4735b9c1c",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 8.0,
+              "length": 2846,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 18.0,
+              "length": 1995,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 15.0,
+              "length": 2243,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 7.0,
+              "length": 2861,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 10.0,
+              "length": 2644,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 11.6,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001500000-ab853f81.pt",
+          "agent_steps": 1500000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "210016552da8454a8d8b0641d601598a",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 9.0,
+              "length": 2896,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 12.0,
+              "length": 2590,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 14.0,
+              "length": 2344,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 9.0,
+              "length": 2808,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 6.0,
+              "length": 3266,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 10.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001550000-ab853f81.pt",
+          "agent_steps": 1550000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "8a145e96d5444207aa21cb9021440a3a",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 15.0,
+              "length": 2567,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 8.0,
+              "length": 2986,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 7.0,
+              "length": 3228,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 9.0,
+              "length": 2821,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 5.0,
+              "length": 3623,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 8.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001600000-ab853f81.pt",
+          "agent_steps": 1600000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "9b4261c0ff9a45e69d9eba0147ff7a8a",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 13.0,
+              "length": 2644,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 17.0,
+              "length": 2038,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 11.0,
+              "length": 2539,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 13.0,
+              "length": 2594,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 17.0,
+              "length": 2112,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 14.2,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001650000-ab853f81.pt",
+          "agent_steps": 1650000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "d68ce0dfb49b4d05b2136f4aebe04bfb",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 12.0,
+              "length": 2623,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 11.0,
+              "length": 3410,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 15.0,
+              "length": 2564,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 14.0,
+              "length": 2825,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 13.0,
+              "length": 3527,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 13.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001700000-ab853f81.pt",
+          "agent_steps": 1700000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "7f4d269f89e44607956c00e2750df020",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 6.0,
+              "length": 3177,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 18.0,
+              "length": 1903,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 14.0,
+              "length": 2351,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 12.0,
+              "length": 2829,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 12.0,
+              "length": 2665,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 12.4,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001750000-ab853f81.pt",
+          "agent_steps": 1750000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "e9842d190d88440a94bdaa04262e6367",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 17.0,
+              "length": 2166,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 11.0,
+              "length": 2869,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 12.0,
+              "length": 2775,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 14.0,
+              "length": 2329,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 3.0,
+              "length": 3553,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 11.4,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001800000-ab853f81.pt",
+          "agent_steps": 1800000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "e98c0cde987640a1a5b1ae6991e90018",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 11.0,
+              "length": 2989,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 17.0,
+              "length": 2351,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 14.0,
+              "length": 2607,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 11.0,
+              "length": 2902,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 11.0,
+              "length": 2749,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 12.8,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001850000-ab853f81.pt",
+          "agent_steps": 1850000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "df5f5f6d78f74ef8af856c1c8ed86451",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 18.0,
+              "length": 2169,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 17.0,
+              "length": 2151,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 16.0,
+              "length": 2554,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 11.0,
+              "length": 2846,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 11.0,
+              "length": 2668,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 14.6,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001900000-ab853f81.pt",
+          "agent_steps": 1900000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "1033218b8de64d218dad307d5c3002c3",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": 13.0,
+              "length": 2965,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 14.0,
+              "length": 2614,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 16.0,
+              "length": 2598,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": 11.0,
+              "length": 2766,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 9.0,
+              "length": 2963,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 12.6,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000001950000-ab853f81.pt",
+          "agent_steps": 1950000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        },
+        {
+          "schema_version": 1,
+          "evaluation_id": "d1cfadf2cf654a58b1145ef0d92be677",
+          "policy": "greedy",
+          "episodes": [
+            {
+              "seed": 14000000,
+              "return": -1.0,
+              "length": 3203,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000001,
+              "return": 1.0,
+              "length": 3868,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000002,
+              "return": 13.0,
+              "length": 2484,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000003,
+              "return": -4.0,
+              "length": 2464,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            },
+            {
+              "seed": 14000004,
+              "return": 16.0,
+              "length": 2514,
+              "terminated": true,
+              "truncated": false,
+              "video": null
+            }
+          ],
+          "mean_return": 5.0,
+          "environment": {
+            "env_id": "ALE/Pong-v5",
+            "ale_frameskip": 1,
+            "sticky_action_probability": 0.25,
+            "full_action_space": false,
+            "source_observation": "rgb",
+            "wrappers": [
+              {
+                "name": "FrameCounter"
+              },
+              {
+                "name": "AtariPreprocessing",
+                "noop_max": 30,
+                "frame_skip": 4,
+                "screen_size": 84,
+                "max_pool_last_frames": 2,
+                "terminal_on_life_loss": false,
+                "grayscale_obs": true,
+                "scale_obs": false
+              },
+              {
+                "name": "FireOnReset",
+                "startup_actions": [
+                  "FIRE"
+                ]
+              },
+              {
+                "name": "FrameStackObservation",
+                "stack_size": 4,
+                "padding_type": "reset"
+              },
+              {
+                "name": "TimeLimit",
+                "max_episode_steps": 27000
+              }
+            ]
+          },
+          "action_names": [
+            "NOOP",
+            "FIRE",
+            "RIGHT",
+            "LEFT",
+            "RIGHTFIRE",
+            "LEFTFIRE"
+          ],
+          "checkpoint": "checkpoints/step-000002000000-ab853f81.pt",
+          "agent_steps": 2000000,
+          "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc"
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "rule": "highest matching validation mean, ties prefer latest checkpoint",
+    "checkpoint": "checkpoints/step-000001900000-ab853f81.pt",
+    "checkpoint_sha256": "aeddbc77281bfe7d288177cf333b094e36b714353722da3709fdcdbeddb497f8",
+    "agent_steps": 1900000,
+    "validation_mean": 14.6,
+    "completed_training_steps": 2000000,
+    "test_seeds": [
+      17000000,
+      17000001,
+      17000002,
+      17000003,
+      17000004,
+      17000005,
+      17000006,
+      17000007,
+      17000008,
+      17000009,
+      17000010,
+      17000011,
+      17000012,
+      17000013,
+      17000014,
+      17000015,
+      17000016,
+      17000017,
+      17000018,
+      17000019,
+      17000020,
+      17000021,
+      17000022,
+      17000023,
+      17000024,
+      17000025,
+      17000026,
+      17000027,
+      17000028,
+      17000029,
+      17000030,
+      17000031,
+      17000032,
+      17000033,
+      17000034,
+      17000035,
+      17000036,
+      17000037,
+      17000038,
+      17000039,
+      17000040,
+      17000041,
+      17000042,
+      17000043,
+      17000044,
+      17000045,
+      17000046,
+      17000047,
+      17000048,
+      17000049
+    ]
+  },
+  "heldout": {
+    "greedy": {
+      "schema_version": 1,
+      "evaluation_id": "11b42335e2e54de38fb8c9da0384c5d3",
+      "policy": "greedy",
+      "episodes": [
+        {
+          "seed": 17000000,
+          "return": 10.0,
+          "length": 2997,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000001,
+          "return": 15.0,
+          "length": 2174,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000002,
+          "return": 13.0,
+          "length": 2747,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000003,
+          "return": 10.0,
+          "length": 2560,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000004,
+          "return": 10.0,
+          "length": 2777,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000005,
+          "return": 16.0,
+          "length": 2226,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000006,
+          "return": 11.0,
+          "length": 2779,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000007,
+          "return": 11.0,
+          "length": 2475,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000008,
+          "return": 12.0,
+          "length": 2877,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000009,
+          "return": 16.0,
+          "length": 2097,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000010,
+          "return": 16.0,
+          "length": 2241,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000011,
+          "return": 14.0,
+          "length": 2443,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000012,
+          "return": 10.0,
+          "length": 2660,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000013,
+          "return": 14.0,
+          "length": 2229,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000014,
+          "return": 5.0,
+          "length": 3068,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000015,
+          "return": 14.0,
+          "length": 2472,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000016,
+          "return": 14.0,
+          "length": 2285,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000017,
+          "return": 15.0,
+          "length": 2248,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000018,
+          "return": 16.0,
+          "length": 2192,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000019,
+          "return": 11.0,
+          "length": 2228,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000020,
+          "return": 13.0,
+          "length": 2241,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000021,
+          "return": 10.0,
+          "length": 3058,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000022,
+          "return": 14.0,
+          "length": 2765,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000023,
+          "return": 16.0,
+          "length": 2065,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000024,
+          "return": 9.0,
+          "length": 2817,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000025,
+          "return": 14.0,
+          "length": 2189,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000026,
+          "return": 16.0,
+          "length": 2245,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000027,
+          "return": 11.0,
+          "length": 2553,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000028,
+          "return": 16.0,
+          "length": 2119,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000029,
+          "return": 18.0,
+          "length": 2139,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000030,
+          "return": 8.0,
+          "length": 3201,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000031,
+          "return": 13.0,
+          "length": 2672,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000032,
+          "return": 16.0,
+          "length": 2197,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000033,
+          "return": 10.0,
+          "length": 3181,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000034,
+          "return": 19.0,
+          "length": 1825,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000035,
+          "return": 12.0,
+          "length": 2729,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000036,
+          "return": 9.0,
+          "length": 3065,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000037,
+          "return": 12.0,
+          "length": 2580,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000038,
+          "return": 17.0,
+          "length": 2010,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000039,
+          "return": 2.0,
+          "length": 3803,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000040,
+          "return": 16.0,
+          "length": 2524,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000041,
+          "return": 19.0,
+          "length": 1957,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000042,
+          "return": 16.0,
+          "length": 2343,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000043,
+          "return": 9.0,
+          "length": 3538,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000044,
+          "return": 16.0,
+          "length": 2247,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000045,
+          "return": 13.0,
+          "length": 2416,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000046,
+          "return": 12.0,
+          "length": 2445,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000047,
+          "return": 9.0,
+          "length": 3174,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000048,
+          "return": 10.0,
+          "length": 2982,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000049,
+          "return": 16.0,
+          "length": 2233,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        }
+      ],
+      "mean_return": 12.88,
+      "environment": {
+        "env_id": "ALE/Pong-v5",
+        "ale_frameskip": 1,
+        "sticky_action_probability": 0.25,
+        "full_action_space": false,
+        "source_observation": "rgb",
+        "wrappers": [
+          {
+            "name": "FrameCounter"
+          },
+          {
+            "name": "AtariPreprocessing",
+            "noop_max": 30,
+            "frame_skip": 4,
+            "screen_size": 84,
+            "max_pool_last_frames": 2,
+            "terminal_on_life_loss": false,
+            "grayscale_obs": true,
+            "scale_obs": false
+          },
+          {
+            "name": "FireOnReset",
+            "startup_actions": [
+              "FIRE"
+            ]
+          },
+          {
+            "name": "FrameStackObservation",
+            "stack_size": 4,
+            "padding_type": "reset"
+          },
+          {
+            "name": "TimeLimit",
+            "max_episode_steps": 27000
+          }
+        ]
+      },
+      "action_names": [
+        "NOOP",
+        "FIRE",
+        "RIGHT",
+        "LEFT",
+        "RIGHTFIRE",
+        "LEFTFIRE"
+      ],
+      "evaluation_role": "heldout",
+      "selection": {
+        "rule": "highest matching validation mean, ties prefer latest checkpoint",
+        "checkpoint": "checkpoints/step-000001900000-ab853f81.pt",
+        "checkpoint_sha256": "aeddbc77281bfe7d288177cf333b094e36b714353722da3709fdcdbeddb497f8",
+        "agent_steps": 1900000,
+        "validation_mean": 14.6,
+        "completed_training_steps": 2000000,
+        "test_seeds": [
+          17000000,
+          17000001,
+          17000002,
+          17000003,
+          17000004,
+          17000005,
+          17000006,
+          17000007,
+          17000008,
+          17000009,
+          17000010,
+          17000011,
+          17000012,
+          17000013,
+          17000014,
+          17000015,
+          17000016,
+          17000017,
+          17000018,
+          17000019,
+          17000020,
+          17000021,
+          17000022,
+          17000023,
+          17000024,
+          17000025,
+          17000026,
+          17000027,
+          17000028,
+          17000029,
+          17000030,
+          17000031,
+          17000032,
+          17000033,
+          17000034,
+          17000035,
+          17000036,
+          17000037,
+          17000038,
+          17000039,
+          17000040,
+          17000041,
+          17000042,
+          17000043,
+          17000044,
+          17000045,
+          17000046,
+          17000047,
+          17000048,
+          17000049
+        ]
+      },
+      "checkpoint": "step-000001900000-ab853f81.pt",
+      "checkpoint_sha256": "aeddbc77281bfe7d288177cf333b094e36b714353722da3709fdcdbeddb497f8",
+      "agent_steps": 1900000,
+      "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc",
+      "implementation": "classicsrl.DQN",
+      "runtime": {
+        "dirty": null,
+        "source_sha256": {
+          "artifacts.py": "2af1ec8709b3755939d67f75832e69669eec3c196d3e687c72dc10b3144e97fd",
+          "evaluation.py": "815682ca51191f47f6a18bbd73231efbf5b6b569d82d7e66951f85440fe89b78",
+          "config.py": "b69e38c646a33cafa8393681bbfa59191e931ae06dc137bd8eb010595a229f12",
+          "training.py": "fdca57da3367c99e9c189f48ff1373c8c31b04ade4dab981e447c3634d92f10d",
+          "dashboard.py": "9169f647472bdae8a2258324957d7b516726ff198fdec2d6c4292ddf0c1230f8",
+          "envs.py": "d6a726efd0b6c04abaad70700d139dd9f1891549149be6b78af88f9633bbeeef",
+          "replay.py": "1ff8065b4475f1bbeee7af72e5e9a63d6cc56ebba11052bf411685114f7e7599",
+          "diagnostics.py": "e064de40031749c5f277b69dc4c961fea2863521c7403ababda9b1cbd52c3edc",
+          "dqn.py": "ebf2778092ccc0f59324de0f1f71a070e72e5a509810aab7dcbd18acd86b3320",
+          "__init__.py": "17a69d1eb303d214982eefabc8025ead5f21502438a2217b012253614c8b7a80",
+          "cli.py": "2f88558bdb871240285ee06d4acf5b4d4bcbc5bd891db8ce9597e378fdce74b2"
+        },
+        "dependencies": {
+          "classicsrl": "0.1.0",
+          "torch": "2.14.1+cu130",
+          "numpy": "2.4.6",
+          "gymnasium": "1.4.0",
+          "ale-py": "0.12.1",
+          "opencv-python-headless": "4.14.0.94"
+        },
+        "python": "3.13.16",
+        "device": "cuda"
+      },
+      "full_game_wins": 50
+    },
+    "random": {
+      "schema_version": 1,
+      "evaluation_id": "793241dda65d46f098b3215cd23922dd",
+      "policy": "random",
+      "episodes": [
+        {
+          "seed": 17000000,
+          "return": -21.0,
+          "length": 908,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000001,
+          "return": -20.0,
+          "length": 841,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000002,
+          "return": -20.0,
+          "length": 942,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000003,
+          "return": -20.0,
+          "length": 836,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000004,
+          "return": -21.0,
+          "length": 879,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000005,
+          "return": -21.0,
+          "length": 897,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000006,
+          "return": -20.0,
+          "length": 1013,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000007,
+          "return": -21.0,
+          "length": 875,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000008,
+          "return": -21.0,
+          "length": 913,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000009,
+          "return": -20.0,
+          "length": 960,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000010,
+          "return": -21.0,
+          "length": 1004,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000011,
+          "return": -20.0,
+          "length": 865,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000012,
+          "return": -19.0,
+          "length": 1009,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000013,
+          "return": -21.0,
+          "length": 786,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000014,
+          "return": -20.0,
+          "length": 901,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000015,
+          "return": -19.0,
+          "length": 934,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000016,
+          "return": -21.0,
+          "length": 860,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000017,
+          "return": -21.0,
+          "length": 846,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000018,
+          "return": -21.0,
+          "length": 857,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000019,
+          "return": -21.0,
+          "length": 882,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000020,
+          "return": -21.0,
+          "length": 973,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000021,
+          "return": -21.0,
+          "length": 1002,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000022,
+          "return": -21.0,
+          "length": 840,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000023,
+          "return": -21.0,
+          "length": 838,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000024,
+          "return": -21.0,
+          "length": 850,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000025,
+          "return": -21.0,
+          "length": 972,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000026,
+          "return": -20.0,
+          "length": 962,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000027,
+          "return": -21.0,
+          "length": 999,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000028,
+          "return": -19.0,
+          "length": 1011,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000029,
+          "return": -21.0,
+          "length": 939,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000030,
+          "return": -20.0,
+          "length": 1015,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000031,
+          "return": -19.0,
+          "length": 993,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000032,
+          "return": -20.0,
+          "length": 836,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000033,
+          "return": -21.0,
+          "length": 758,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000034,
+          "return": -20.0,
+          "length": 936,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000035,
+          "return": -21.0,
+          "length": 790,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000036,
+          "return": -21.0,
+          "length": 991,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000037,
+          "return": -21.0,
+          "length": 928,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000038,
+          "return": -21.0,
+          "length": 819,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000039,
+          "return": -20.0,
+          "length": 1051,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000040,
+          "return": -20.0,
+          "length": 1067,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000041,
+          "return": -17.0,
+          "length": 1201,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000042,
+          "return": -21.0,
+          "length": 838,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000043,
+          "return": -21.0,
+          "length": 760,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000044,
+          "return": -18.0,
+          "length": 1128,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000045,
+          "return": -21.0,
+          "length": 864,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000046,
+          "return": -21.0,
+          "length": 844,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000047,
+          "return": -21.0,
+          "length": 931,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000048,
+          "return": -21.0,
+          "length": 881,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        },
+        {
+          "seed": 17000049,
+          "return": -20.0,
+          "length": 835,
+          "terminated": true,
+          "truncated": false,
+          "video": null
+        }
+      ],
+      "mean_return": -20.42,
+      "environment": {
+        "env_id": "ALE/Pong-v5",
+        "ale_frameskip": 1,
+        "sticky_action_probability": 0.25,
+        "full_action_space": false,
+        "source_observation": "rgb",
+        "wrappers": [
+          {
+            "name": "FrameCounter"
+          },
+          {
+            "name": "AtariPreprocessing",
+            "noop_max": 30,
+            "frame_skip": 4,
+            "screen_size": 84,
+            "max_pool_last_frames": 2,
+            "terminal_on_life_loss": false,
+            "grayscale_obs": true,
+            "scale_obs": false
+          },
+          {
+            "name": "FireOnReset",
+            "startup_actions": [
+              "FIRE"
+            ]
+          },
+          {
+            "name": "FrameStackObservation",
+            "stack_size": 4,
+            "padding_type": "reset"
+          },
+          {
+            "name": "TimeLimit",
+            "max_episode_steps": 27000
+          }
+        ]
+      },
+      "action_names": [
+        "NOOP",
+        "FIRE",
+        "RIGHT",
+        "LEFT",
+        "RIGHTFIRE",
+        "LEFTFIRE"
+      ],
+      "evaluation_role": "heldout",
+      "selection": {
+        "rule": "highest matching validation mean, ties prefer latest checkpoint",
+        "checkpoint": "checkpoints/step-000001900000-ab853f81.pt",
+        "checkpoint_sha256": "aeddbc77281bfe7d288177cf333b094e36b714353722da3709fdcdbeddb497f8",
+        "agent_steps": 1900000,
+        "validation_mean": 14.6,
+        "completed_training_steps": 2000000,
+        "test_seeds": [
+          17000000,
+          17000001,
+          17000002,
+          17000003,
+          17000004,
+          17000005,
+          17000006,
+          17000007,
+          17000008,
+          17000009,
+          17000010,
+          17000011,
+          17000012,
+          17000013,
+          17000014,
+          17000015,
+          17000016,
+          17000017,
+          17000018,
+          17000019,
+          17000020,
+          17000021,
+          17000022,
+          17000023,
+          17000024,
+          17000025,
+          17000026,
+          17000027,
+          17000028,
+          17000029,
+          17000030,
+          17000031,
+          17000032,
+          17000033,
+          17000034,
+          17000035,
+          17000036,
+          17000037,
+          17000038,
+          17000039,
+          17000040,
+          17000041,
+          17000042,
+          17000043,
+          17000044,
+          17000045,
+          17000046,
+          17000047,
+          17000048,
+          17000049
+        ]
+      },
+      "checkpoint": "step-000001900000-ab853f81.pt",
+      "checkpoint_sha256": "aeddbc77281bfe7d288177cf333b094e36b714353722da3709fdcdbeddb497f8",
+      "agent_steps": 1900000,
+      "run_id": "a270cbc88f3c43c6ac66cb7b12330dbc",
+      "implementation": "classicsrl.DQN",
+      "runtime": {
+        "dirty": null,
+        "source_sha256": {
+          "artifacts.py": "2af1ec8709b3755939d67f75832e69669eec3c196d3e687c72dc10b3144e97fd",
+          "evaluation.py": "815682ca51191f47f6a18bbd73231efbf5b6b569d82d7e66951f85440fe89b78",
+          "config.py": "b69e38c646a33cafa8393681bbfa59191e931ae06dc137bd8eb010595a229f12",
+          "training.py": "fdca57da3367c99e9c189f48ff1373c8c31b04ade4dab981e447c3634d92f10d",
+          "dashboard.py": "9169f647472bdae8a2258324957d7b516726ff198fdec2d6c4292ddf0c1230f8",
+          "envs.py": "d6a726efd0b6c04abaad70700d139dd9f1891549149be6b78af88f9633bbeeef",
+          "replay.py": "1ff8065b4475f1bbeee7af72e5e9a63d6cc56ebba11052bf411685114f7e7599",
+          "diagnostics.py": "e064de40031749c5f277b69dc4c961fea2863521c7403ababda9b1cbd52c3edc",
+          "dqn.py": "ebf2778092ccc0f59324de0f1f71a070e72e5a509810aab7dcbd18acd86b3320",
+          "__init__.py": "17a69d1eb303d214982eefabc8025ead5f21502438a2217b012253614c8b7a80",
+          "cli.py": "2f88558bdb871240285ee06d4acf5b4d4bcbc5bd891db8ce9597e378fdce74b2"
+        },
+        "dependencies": {
+          "classicsrl": "0.1.0",
+          "torch": "2.14.1+cu130",
+          "numpy": "2.4.6",
+          "gymnasium": "1.4.0",
+          "ale-py": "0.12.1",
+          "opencv-python-headless": "4.14.0.94"
+        },
+        "python": "3.13.16",
+        "device": "cuda"
+      },
+      "full_game_wins": 0
+    }
+  },
+  "completed_run": {
+    "steps": 2000000,
+    "updates": 480001,
+    "verified_final_snapshot": true,
+    "last_training_segment_wall_seconds": 7696.025857004
+  }
+}
