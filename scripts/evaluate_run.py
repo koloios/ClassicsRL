@@ -12,7 +12,7 @@ from classicsrl.artifacts import digest, load_checkpoint, runtime_metadata, writ
 from classicsrl.config import Config
 from classicsrl.dqn import QNetwork, resolve_device
 from classicsrl.envs import protocol
-from classicsrl.evaluation import evaluate, select_validation
+from classicsrl.evaluation import evaluate, full_game_wins, select_validation
 
 
 def read_json(path):
@@ -114,7 +114,7 @@ def test_policy(network, config, device, policy, folder, identity, runtime):
     result.update(
         identity,
         runtime=runtime,
-        full_game_wins=sum(row["terminated"] and row["return"] > 0 for row in result["episodes"]),
+        full_game_wins=full_game_wins(config.env_id, result["episodes"]),
     )
     write_json(final, result)
     progress.unlink(missing_ok=True)
@@ -187,7 +187,11 @@ def evaluate_run(args):
     check_pair_runtime(folders, runtime)
     for policy, folder in zip(policies, folders, strict=True):
         result = test_policy(network, config, device, policy, folder, identity, runtime)
-        print(policy, result["mean_return"], "wins", result["full_game_wins"], flush=True)
+        wins = result.get("full_game_wins") if config.env_id == "ALE/Pong-v5" else None
+        if wins is None:
+            print(policy, result["mean_return"], flush=True)
+        else:
+            print(policy, result["mean_return"], "wins", wins, flush=True)
     if args.record_seed is not None:
         demo_identity = {key: identity[key] for key in ("checkpoint", "run_id", "agent_steps")} | {
             "evaluation_role": "demonstration"

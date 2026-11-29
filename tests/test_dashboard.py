@@ -115,10 +115,12 @@ def test_interruption_at_target_is_not_reported_as_complete(workspace):
     assert summary["status"] == "paused"
 
 
-def test_pong_win_rate_excludes_truncated_leads_and_labels_final_tests(workspace):
+@pytest.mark.parametrize("env_id", ["ALE/Pong-v5", "ALE/Breakout-v5"])
+def test_evaluation_outcomes_reflect_the_game_and_time_limits(workspace, env_id):
     run, client = workspace
     entry = json.loads((run / "evaluations.jsonl").read_text())
     entry.update(
+        environment={**entry["environment"], "env_id": env_id},
         evaluation_role="heldout",
         episodes=[
             {"return": 21, "terminated": True, "truncated": False},
@@ -129,8 +131,12 @@ def test_pong_win_rate_excludes_truncated_leads_and_labels_final_tests(workspace
     write(run / "episodes" / "final-test" / "evaluation.json", entry)
     data = client.get("/api/runs/pong").json()
     final = next(row for row in data["evaluations"] if row["evaluation_role"] == "heldout")
-    assert final["full_game_wins"] == 1
-    assert final["win_rate"] == pytest.approx(1 / 3)
+    if env_id == "ALE/Pong-v5":
+        assert final["full_game_wins"] == 1
+        assert final["win_rate"] == pytest.approx(1 / 3)
+    else:
+        assert final["full_game_wins"] is None
+        assert final["win_rate"] is None
     assert final["truncations"] == 1
     assert data["summary"]["best_evaluation"] == -21
     assert data["evaluations"][0]["win_rate"] is None  # Legacy outcomes are unknown.

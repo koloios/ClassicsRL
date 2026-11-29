@@ -14,7 +14,7 @@ from classicsrl.artifacts import digest, load_checkpoint, runtime_metadata, writ
 from classicsrl.config import Config
 from classicsrl.dqn import QNetwork, resolve_device
 from classicsrl.envs import protocol
-from classicsrl.evaluation import evaluate, select_validation
+from classicsrl.evaluation import evaluate, full_game_wins, select_validation
 
 
 def main():
@@ -123,18 +123,16 @@ def main():
         result.update(
             evaluation_role="heldout" if args.require_complete else "posthoc_heldout",
             selection=selection,
-            full_game_wins=sum(r["terminated"] and r["return"] > 0 for r in result["episodes"]),
+            full_game_wins=full_game_wins(config.env_id, result["episodes"]),
         )
         write_json(args.output / f"policy-{index}.json", result)
         report["evaluations"].append(result)
-        print(
-            selection["implementation"], result["mean_return"], result["full_game_wins"], flush=True
-        )
+        wins = result["full_game_wins"]
+        win_count = [] if wins is None else [wins]
+        print(selection["implementation"], result["mean_return"], *win_count, flush=True)
     baseline = evaluate(network, config, device, report["test_seeds"], policy="random")
     baseline["evaluation_role"] = "heldout" if args.require_complete else "posthoc_heldout"
-    baseline["full_game_wins"] = sum(
-        r["terminated"] and r["return"] > 0 for r in baseline["episodes"]
-    )
+    baseline["full_game_wins"] = full_game_wins(config.env_id, baseline["episodes"])
     report["random_baseline"] = baseline
     write_json(args.output / "comparison.json", report)
     print("COMPARISON SAVED", args.output, flush=True)

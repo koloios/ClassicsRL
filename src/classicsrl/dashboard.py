@@ -123,13 +123,13 @@ def _evaluations(run, meta, warnings):
         )
         checkpoint = Path(str(entry.get("checkpoint", ""))).name
         step_match = re.search(r"step-(\d+)", checkpoint)
-        known_outcomes = environment.get("env_id") == "ALE/Pong-v5" and all(
+        known_outcomes = all(
             type(episode.get("terminated")) is bool and type(episode.get("truncated")) is bool
             for episode in episodes
         )
         wins = (
             sum(episode["terminated"] and episode["return"] > 0 for episode in episodes)
-            if known_outcomes
+            if known_outcomes and environment.get("env_id") == "ALE/Pong-v5"
             else None
         )
         results.append(

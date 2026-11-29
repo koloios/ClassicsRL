@@ -210,15 +210,22 @@ function drawChart() {
 
 function renderEvaluations() {
   const entries = [...state.data.evaluations].reverse();
+  const pong = state.data.config.env_id === 'ALE/Pong-v5';
+  text('outcome-heading', pong ? 'Win rate' : 'Time-limited');
+  text('evaluation-note', pong
+    ? 'The curve and best return use validation only. Pong wins require a positive return at game termination.'
+    : 'The curve and best return use validation only.');
   text('evaluation-count', entries.length);
   $('evaluation-rows').replaceChildren(...entries.map((entry) => {
     const row = element('tr');
+    const winRate = Number.isFinite(entry.win_rate)
+      ? `${number(entry.win_rate * 100, 0)}% · ${entry.full_game_wins}/${entry.episodes.length}` : '—';
     row.append(element('td', compact(entry.agent_steps ?? state.data.checkpoints.find((cp) => cp.name === entry.checkpoint)?.step)),
       element('td', entry.policy), element('td', number(entry.mean_return, 2), 'score'), element('td', entry.episodes.length),
-      element('td', Number.isFinite(entry.win_rate) ? `${number(entry.win_rate * 100, 0)}% · ${entry.full_game_wins}/${entry.episodes.length}` : '—'));
+      element('td', pong ? winRate : number(entry.truncations)));
     const role = { validation: 'Validation', heldout: 'Final test', demonstration: 'Demo', recording: 'Recording' }[entry.evaluation_role] ?? entry.evaluation_role;
     row.children[1].append(element('span', role, 'preview-label'));
-    if (entry.truncations) row.children[4].append(element('span', `${entry.truncations} time-limited`, 'preview-label'));
+    if (pong && entry.truncations) row.children[4].append(element('span', `${entry.truncations} time-limited`, 'preview-label'));
     if (!entry.compatible_for_learning) row.children[1].append(element('span', 'Preview / other protocol', 'preview-label'));
     const cell = element('td');
     const button = element('button', entry.has_video ? 'Inspect ↗' : 'Record ↗', 'table-button');
@@ -310,7 +317,7 @@ function renderInspector() {
   request(episode.decisions_url).then((result) => {
     if (state.recording !== recording) return;
     state.decisions = result.decisions.filter((decision) => Array.isArray(decision.action_values));
-    state.scores = pongScores(state.decisions);
+    if (state.data.config.env_id === 'ALE/Pong-v5') state.scores = pongScores(state.decisions);
     $('decision-slider').max = state.decisions.length;
     updateDecision(true);
   }).catch(showError);

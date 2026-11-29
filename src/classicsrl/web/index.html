@@ -55,8 +55,8 @@
           </section>
           <section class="panel evaluations-panel">
             <div class="panel-heading"><div><h2>Policy evaluations</h2><p>Validation, final tests, and recordings</p></div><span id="evaluation-count" class="count">0</span></div>
-            <div class="table-scroll"><table class="evaluation-table"><thead><tr><th>Step</th><th>Policy</th><th>Mean return</th><th>Episodes</th><th>Win rate</th><th><span class="sr-only">Inspect</span></th></tr></thead><tbody id="evaluation-rows"></tbody></table></div>
-            <p id="evaluation-note" class="panel-footnote">The curve and best return use validation only. Pong wins require a positive return at game termination; a time-limited lead is not a win.</p>
+            <div class="table-scroll"><table class="evaluation-table"><thead><tr><th>Step</th><th>Policy</th><th>Mean return</th><th>Episodes</th><th id="outcome-heading">Win rate</th><th><span class="sr-only">Inspect</span></th></tr></thead><tbody id="evaluation-rows"></tbody></table></div>
+            <p id="evaluation-note" class="panel-footnote"></p>
           </section>
         </div>
         <section class="panel policy-panel">
