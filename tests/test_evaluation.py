@@ -4,8 +4,10 @@ import sys
 from dataclasses import replace
 from pathlib import Path
 
+import numpy as np
 import pytest
 
+from classicsrl import evaluation
 from classicsrl.artifacts import append_json, create_run, save_checkpoint
 from classicsrl.config import Config
 from classicsrl.dqn import QNetwork
@@ -20,6 +22,52 @@ def test_positive_returns_are_wins_only_for_completed_pong_games():
     ]
     assert full_game_wins("ALE/Pong-v5", episodes) == 1
     assert full_game_wins("ALE/Breakout-v5", episodes) is None
+
+
+@pytest.mark.parametrize("terminated", [True, False])
+def test_breakout_tracks_fire_after_life_loss_and_preserves_it_on_resume(
+    monkeypatch, pixel_env_factory, terminated
+):
+    class BreakoutFixture(pixel_env_factory):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.ale = self
+
+        def get_action_meanings(self):
+            return ["NOOP", "FIRE"]
+
+        def lives(self):
+            return 3 - sum(self.steps >= step for step in (1, 3, 5))
+
+        def step(self, action):
+            observation, reward, _, _, info = super().step(action)
+            ended = self.steps == 5
+            return observation, reward, ended and terminated, ended and not terminated, info
+
+    actions = iter([1, 0, 1, 0, 0] * 2)
+
+    def action_values(*args):
+        action = next(actions)
+        return np.array([action == 0, action == 1])
+
+    monkeypatch.setattr(evaluation, "action_values", action_values)
+    config = replace(Config(), env_id="ALE/Breakout-v5")
+    network = QNetwork(2)
+    first = evaluate(network, config, "cpu", [90], env_factory=BreakoutFixture)
+    resumed = evaluate(
+        network, config, "cpu", [90, 91], env_factory=BreakoutFixture, completed=first["episodes"]
+    )
+    for episode in resumed["episodes"]:
+        assert episode["serve_opportunities"] == [
+            {"life_loss_step": 1, "first_fire_step": 3},
+            {"life_loss_step": 3, "first_fire_step": None},
+        ]
+    assert resumed["breakout_serve_summary"] == {
+        "opportunities": 4,
+        "fire_observed": 2,
+        "no_fire_observed": 2,
+        "median_fire_delay_steps": 2,
+    }
 
 
 @pytest.fixture

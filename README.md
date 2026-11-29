@@ -11,7 +11,7 @@ Apple Silicon and optional Colab GPU runs use the same Python package.
 
 **Experimental v0.1.** Currently supports pixel-based Pong with DQN and an opt-in
 Double DQN variant. [Breakout](docs/game-content.md#running-the-breakout-smoke-test)
-has an experimental local smoke workflow.
+has experimental local smoke and baseline workflows.
 
 A seed-3 trial trained DQN and Double DQN for 2M agent steps each. Both
 validation-selected policies were locked before 50 fresh full-game tests.
@@ -120,8 +120,8 @@ learning on a controlled task, replay boundaries, recovery, and dashboard behavi
 - [Experiments and reproduction](docs/experiments.md)
 - [Game content and dependencies](docs/game-content.md)
 
-The next milestones are consistent Pong learning across training seeds and a
-full Breakout training baseline.
+The next milestones are consistent Pong learning across training seeds and
+stronger Breakout play on repeated seeds.
 
 ## License
 
