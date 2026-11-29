@@ -68,6 +68,17 @@ which play can continue and the first subsequent `FIRE` request, if observed.
 The median delay uses requests observed during the episode. Sticky actions
 can affect when the emulator applies a request.
 
+In the seed-0 CPU pilot, training finished 20,001 updates. The 75,000-step
+checkpoint was selected with a validation mean of +0.33.
+
+| Policy | Mean return | Time-limited episodes / 12 | Observed FIRE requests / opportunities | Median delay |
+| --- | ---: | ---: | ---: | ---: |
+| Greedy DQN | +0.42 | 12 | 0 / 12 | — |
+| Random actions | +2.00 | 0 | 48 / 48 | 3 decisions |
+
+The greedy policy issued no new `FIRE` request after its first loss in any
+of the 12 test episodes. This is one capped pilot with one training seed.
+
 ## Working without game content
 
 The core package, ordinary tests, diagnostics on your own trusted artifacts, and
