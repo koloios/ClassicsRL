@@ -31,6 +31,7 @@ def main():
         parser.error(
             "provide at least two runs, a positive budget/episode count, and nonnegative seed"
         )
+    test_seeds = list(range(args.seed, args.seed + args.episodes))
     selections, environment = [], None
     for run in args.runs:
         metadata = json.loads((run / "run.json").read_text())
@@ -50,12 +51,16 @@ def main():
         selected = select_validation(rows, environment, args.budget)
         checkpoint = run / selected["checkpoint"]
         saved = load_checkpoint(checkpoint, "cpu")
+        config = Config(**saved["config"])
         if (
             saved["run_id"] != metadata["run_id"]
-            or protocol(Config(**saved["config"])) != environment
+            or protocol(config) != environment
             or saved["counters"]["step"] != selected["agent_steps"]
         ):
             raise ValueError("checkpoint does not match its source run and game protocol")
+        validation_seeds = range(config.eval_seed, config.eval_seed + config.eval_episodes)
+        if any(seed in validation_seeds for seed in test_seeds):
+            raise ValueError(f"test seeds overlap validation seeds for {run}")
         segments = [json.loads(s) for s in (run / "segments.jsonl").read_text().splitlines()]
         starts = [row for row in segments if row["event"] == "start"]
         if args.require_complete and (
@@ -103,7 +108,7 @@ def main():
         ),
         "common_available_budget": args.budget,
         "selection_rule": "highest validation mean within the common budget; ties prefer latest",
-        "test_seeds": list(range(args.seed, args.seed + args.episodes)),
+        "test_seeds": test_seeds,
         "environment": environment,
         "selections": selections,
         "harness_sha256": digest(Path(__file__)),

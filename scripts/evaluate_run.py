@@ -172,6 +172,9 @@ def evaluate_run(args):
     network = QNetwork(saved["num_actions"]).to(device)
     network.load_state_dict(saved["online"])
     if is_new:
+        validation_seeds = range(config.eval_seed, config.eval_seed + config.eval_episodes)
+        if any(seed in validation_seeds for seed in seeds):
+            raise ValueError("test seeds overlap validation seeds")
         write_json(lock, selection)
     print("LOCKED", json.dumps(selection), flush=True)
     identity = {

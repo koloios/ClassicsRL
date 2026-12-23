@@ -96,6 +96,24 @@ def heldout_run(tmp_path):
     return module, run
 
 
+def test_new_heldout_rejects_validation_seeds_before_locking(heldout_run, monkeypatch):
+    module, run = heldout_run
+    calls = []
+
+    def evaluate_policy(*args, **kwargs):
+        calls.append(kwargs["policy"])
+        return {"mean_return": 0.0, "episodes": []}
+
+    monkeypatch.setattr(module, "evaluate", evaluate_policy)
+    seed = str(Config().eval_seed - 1)
+    with pytest.raises(ValueError, match="test seeds overlap validation seeds"):
+        module.main([str(run), "--device", "cpu", "--episodes", "2", "--seed", seed])
+
+    assert not calls
+    assert not (run / "test-selection-long-baseline.json").exists()
+    assert not list((run / "episodes").iterdir())
+
+
 @pytest.mark.parametrize("interrupt_on", [2, 5])
 def test_heldout_resume_matches_uninterrupted_games(
     heldout_run, monkeypatch, pixel_env_factory, interrupt_on
@@ -227,18 +245,25 @@ def test_validation_selection_requires_an_eligible_checkpoint():
 
 
 @pytest.mark.parametrize(
-    "interrupted,require_complete", [(False, True), (True, True), (True, False)]
+    "interrupted,require_complete,overlapping_seed",
+    [
+        (False, True, None),
+        (True, True, None),
+        (True, False, None),
+        (False, True, 99),
+        (True, False, 109),
+    ],
 )
 def test_comparison_locks_both_selections_and_requires_completed_runs(
-    tmp_path, monkeypatch, interrupted, require_complete
+    tmp_path, monkeypatch, interrupted, require_complete, overlapping_seed
 ):
     script = Path(__file__).parents[1] / "scripts" / "compare_prefix.py"
     spec = importlib.util.spec_from_file_location("compare_prefix", script)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    config = replace(Config(), total_steps=100)
     runs = [tmp_path / f"run-{index}" for index in range(2)]
-    for run in runs:
+    for index, run in enumerate(runs):
+        config = replace(Config(), total_steps=100, eval_seed=100 + 10 * index)
         metadata = create_run(run, config, "cpu")
         checkpoint = save_checkpoint(
             run, QNetwork(2), config, {"step": 100, "updates": 5}, metadata["run_id"]
@@ -264,11 +289,12 @@ def test_comparison_locks_both_selections_and_requires_completed_runs(
         )
     output = tmp_path / "comparison"
     calls = []
+    seed = 7_000_000 if overlapping_seed is None else overlapping_seed
 
     def check_locked(*args, **kwargs):
         locked = json.loads((output / "selection.json").read_text())
         assert len(locked["selections"]) == 2
-        assert locked["test_seeds"] == [7000000, 7000001]
+        assert locked["test_seeds"] == [seed, seed + 1]
         calls.append(kwargs.get("policy", "greedy"))
         return {"mean_return": 1.0, "episodes": [{"terminated": True, "return": 1.0}]}
 
@@ -283,10 +309,16 @@ def test_comparison_locks_both_selections_and_requires_completed_runs(
         "--episodes",
         "2",
     ]
+    if overlapping_seed is not None:
+        argv.extend(["--seed", str(overlapping_seed)])
     if require_complete:
         argv.append("--require-complete")
     monkeypatch.setattr(sys, "argv", argv)
-    if interrupted and require_complete:
+    if overlapping_seed is not None:
+        with pytest.raises(ValueError, match="test seeds overlap validation seeds"):
+            module.main()
+        assert not output.exists() and not calls
+    elif interrupted and require_complete:
         with pytest.raises(ValueError, match="has not completed"):
             module.main()
         assert not output.exists() and not calls
