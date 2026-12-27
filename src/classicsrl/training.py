@@ -23,7 +23,7 @@ from classicsrl.artifacts import (
 from classicsrl.config import Config
 from classicsrl.diagnostics import activation_metrics
 from classicsrl.dqn import QNetwork, epsilon_at, resolve_device, select_action, update
-from classicsrl.envs import make_env
+from classicsrl.envs import make_env, protocol
 from classicsrl.evaluation import evaluate
 from classicsrl.replay import ReplayBuffer
 
@@ -44,6 +44,8 @@ def train(config: Config, run_dir: Path, resume=None, persist_dir=None, env_fact
         meta = json.loads((run_dir / "run.json").read_text())
         if meta["run_id"] != saved["run_id"]:
             raise ValueError("snapshot does not belong to this run")
+        if meta["environment"] != protocol(config):
+            raise ValueError("resume would change the environment protocol")
     device = resolve_device(config.device)
     torch.set_num_threads(config.torch_threads)
     random.seed(config.seed)
@@ -176,7 +178,8 @@ def train(config: Config, run_dir: Path, resume=None, persist_dir=None, env_fact
                 action = select_action(
                     network, observation, epsilon, action_rng, device, env.action_space.n
                 )
-                next_observation, reward, terminated, truncated, _ = env.step(action)
+                next_observation, reward, terminated, truncated, info = env.step(action)
+                action = info.get("auto_serve_action", action)
                 replay.add(action, reward, next_observation[-1], terminated, truncated)
                 observation = next_observation
                 counters["step"] += 1

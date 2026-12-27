@@ -48,6 +48,29 @@ Open the run in the dashboard and use **Record a preview** to inspect the
 original game frames and action values. Breakout uses per-game scores and
 time-limit counts. The brief smoke run checks the pipeline.
 
+### Optional automatic serving
+
+Use `--auto-serve` or set `auto_serve = true` in a Breakout TOML file to request
+`FIRE` after each nonterminal life loss. Sticky actions can leave the ball
+unserved. Immediately after a serve, the wrapper checks the latest 84×84 frame
+between the bricks and paddle. If the ball is absent, it retries on the next
+decision, up to 16 attempts per serve. Each retry uses a normal decision.
+The same check applies to the opening serve when `fire_on_reset` is enabled.
+
+```sh
+uv run --locked --extra atari classicsrl train --config configs/breakout-smoke.toml \
+  --auto-serve --run runs/breakout-assisted
+```
+
+Training, validation, and held-out evaluation use the saved setting. Checkpoints
+without this setting default to unassisted play. To compare both modes on one checkpoint,
+run `classicsrl evaluate` with `--auto-serve` and `--no-auto-serve` on the same
+diagnostic seeds. Compare policies under the same serving rules. Recordings mark
+automatic serves and retries and retain the policy's proposed action alongside
+the FIRE request. Evaluation reports count retries separately from post-loss
+serve opportunities. See the [500k-step runs](experiments.md#breakout-with-automatic-serving)
+for the training recipe and held-out scores.
+
 ### Local Breakout baseline
 
 The baseline trains for 100,000 agent steps on CPU and caps episodes at 3,000

@@ -24,6 +24,86 @@ def test_positive_returns_are_wins_only_for_completed_pong_games():
     assert full_game_wins("ALE/Breakout-v5", episodes) is None
 
 
+def test_auto_serve_clears_pending_fire_on_reset(breakout_env_factory):
+    env = breakout_env_factory(Config(env_id="ALE/Breakout-v5", auto_serve=True))
+    env.reset(seed=1)
+    env.step(0)
+    env.reset(seed=2)
+    _, reward, _, _, info = env.step(0)
+    assert reward == -1 and "auto_serve_action" not in info
+    _, reward, _, _, info = env.step(0)
+    assert reward == 1 and info["auto_serve_action"] == 1
+
+
+def test_auto_serve_retries_only_until_launch(breakout_env_factory, monkeypatch):
+    config = Config(env_id="ALE/Breakout-v5", auto_serve=True, fire_on_reset=False)
+    env = breakout_env_factory(config)
+    screen = np.zeros((4, 84, 84), dtype=np.uint8)
+    screen[:-1] = 255
+    screen[-1, 76] = 255  # A moving paddle or a ball in an older frame is not a launch.
+    monkeypatch.setattr(env.env, "reset", lambda: (screen, {}))
+    monkeypatch.setattr(env.env, "step", lambda action: (screen, 0, False, False, {}))
+    env.reset()
+    env.unwrapped.steps = 1
+    assert env.step(0)[-1] == {}
+    assert env.step(0)[-1] == {"auto_serve_action": 1, "auto_serve_retry": False}
+    screen[-1, 50, 42] = 100
+    assert env.step(0)[-1] == {"auto_serve_action": 1, "auto_serve_retry": True}
+    screen[-1] = 0
+    assert env.step(0)[-1] == {}
+
+
+def test_missed_opening_serve_has_a_retry_limit(breakout_env_factory, monkeypatch):
+    env = breakout_env_factory(Config(env_id="ALE/Breakout-v5", auto_serve=True))
+    blank = np.zeros((4, 84, 84), dtype=np.uint8)
+    monkeypatch.setattr(env.env, "reset", lambda: (blank, {}))
+    monkeypatch.setattr(env.env, "step", lambda action: (blank, 0, False, False, {}))
+    env.reset()
+    for _ in range(env.max_attempts - 1):
+        assert env.step(0)[-1]["auto_serve_retry"]
+    assert env.step(0)[-1] == {}
+
+
+def test_recorded_auto_serve_distinguishes_policy_choice(
+    tmp_path, monkeypatch, breakout_env_factory
+):
+    pytest.importorskip("imageio.v2")
+    pytest.importorskip("imageio_ffmpeg")
+    monkeypatch.setattr(evaluation, "action_values", lambda *args: np.array([1.0, 0.0]))
+    config = Config(env_id="ALE/Breakout-v5", auto_serve=True)
+    folder = tmp_path / "video"
+    result = evaluate(
+        QNetwork(2), config, "cpu", [17], record_dir=folder, env_factory=breakout_env_factory
+    )
+    decisions = [json.loads(s) for s in (folder / "episode-000.jsonl").read_text().splitlines()]
+    assert [d["action_name"] for d in decisions] == ["NOOP", "FIRE", "NOOP"]
+    assert decisions[1]["auto_serve"] and decisions[1]["policy_action"] == 0
+    assert result["episodes"][0]["serve_opportunities"] == [
+        {"life_loss_step": 1, "first_fire_step": 2, "auto_serve": True}
+    ]
+
+
+def test_retry_counts_as_a_decision_and_not_another_serve(monkeypatch, breakout_env_factory):
+    config = Config(env_id="ALE/Breakout-v5", auto_serve=True)
+    env = breakout_env_factory(config)
+    step = env.env.step
+
+    def miss_first_serve(action):
+        observation, *rest = step(action)
+        if env.unwrapped.steps == 2:
+            observation[-1] = 0
+        return observation, *rest
+
+    monkeypatch.setattr(env.env, "step", miss_first_serve)
+    monkeypatch.setattr(evaluation, "action_values", lambda *args: np.array([1.0, 0.0]))
+    result = evaluate(QNetwork(2), config, "cpu", [17], env_factory=lambda *a, **kw: env)
+    episode = result["episodes"][0]
+    assert episode["length"] == 3 and episode["return"] == 1
+    assert episode["auto_serve_retries"] == 1
+    summary = result["breakout_serve_summary"]
+    assert summary["automatic_serves"] == summary["automatic_retries"] == 1
+
+
 @pytest.mark.parametrize("terminated", [True, False])
 def test_breakout_tracks_fire_after_life_loss_and_preserves_it_on_resume(
     monkeypatch, pixel_env_factory, terminated

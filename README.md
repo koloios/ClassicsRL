@@ -10,10 +10,13 @@ Apple Silicon and optional Colab GPU runs use the same Python package.
 ## Status
 
 **Experimental v0.1.** Currently supports pixel-based Pong with DQN and an opt-in
-Double DQN variant. [Breakout](docs/game-content.md#running-the-breakout-smoke-test)
-has experimental local smoke and baseline workflows.
+Double DQN variant. [Breakout](docs/game-content.md#optional-automatic-serving)
+supports optional automatic serving. Two 500k-step DQN runs averaged
+7.19 and 10.91 points on the same 100 test games, compared with 1.70 for
+always-LEFT and 1.44 for random actions. See the
+[Breakout results](docs/experiments.md#breakout-with-automatic-serving).
 
-A seed-3 trial trained DQN and Double DQN for 2M agent steps each. Both
+A seed-3 Pong trial trained DQN and Double DQN for 2M agent steps each. Both
 validation-selected policies were locked before 50 fresh full-game tests.
 Double DQN recovered from a 1.1M-step snapshot after a Colab runtime loss:
 

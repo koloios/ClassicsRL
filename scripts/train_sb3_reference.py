@@ -35,7 +35,7 @@ from classicsrl.artifacts import (
 )
 from classicsrl.config import Config, load_config
 from classicsrl.dqn import QNetwork, resolve_device
-from classicsrl.envs import make_env
+from classicsrl.envs import make_env, protocol
 from classicsrl.evaluation import evaluate
 
 
@@ -132,6 +132,8 @@ def restore_reference_snapshot(path, config, metadata, env, device):
             raise ValueError(f"resume would change {key}; create a new experiment instead")
     if config.total_steps <= state["agent_steps"]:
         raise ValueError("the declared training budget is already complete")
+    if metadata["environment"] != protocol(config):
+        raise ValueError("resume would change the environment protocol")
     # SB3 model/replay loaders use pickle: load only snapshots from trusted runs.
     model = DQN.load(path / "model.zip", env=env, device=device, force_reset=True)
     # SB3 maps all saved tensors to the model device. Native non-capturable Adam
@@ -227,6 +229,11 @@ class RecordControl(BaseCallback):
         )
 
     def _on_step(self):
+        # SB3 calls this hook after stepping but before adding the action to replay.
+        if self.config.auto_serve:
+            for index, info in enumerate(self.locals["infos"]):
+                if "auto_serve_action" in info:
+                    self.locals["buffer_actions"][index] = info["auto_serve_action"]
         return True
 
     def _on_rollout_start(self):

@@ -42,6 +42,13 @@ def main(argv=None):
         "--max-steps", type=int, help="explicit evaluation episode cap override"
     )
     evaluate_parser.add_argument("--record-dir", type=Path)
+    for command in (train_parser, evaluate_parser):
+        command.add_argument(
+            "--auto-serve",
+            action=argparse.BooleanOptionalAction,
+            default=None,
+            help="serve after a Breakout life loss and retry missed serves",
+        )
     diagnose_parser = commands.add_parser("diagnose", help="inspect a checkpoint on saved replay")
     diagnose_parser.add_argument("checkpoint", type=Path)
     diagnose_parser.add_argument("--replay", required=True, type=Path)
@@ -78,6 +85,8 @@ def main(argv=None):
                 changes["learning_rate"] = args.learning_rate
             if args.double_dqn is not None:
                 changes["double_dqn"] = args.double_dqn
+            if args.auto_serve is not None:
+                changes["auto_serve"] = args.auto_serve
             config = replace(config, **changes)
             if args.run is None:
                 args.run = (
@@ -123,6 +132,8 @@ def main(argv=None):
             device = resolve_device(args.device)
             saved = load_checkpoint(args.checkpoint, device)
             config = Config(**saved["config"])
+            if args.auto_serve is not None:
+                config = replace(config, auto_serve=args.auto_serve)
             if args.max_steps is not None:
                 config = replace(config, max_episode_steps=args.max_steps)
             import torch

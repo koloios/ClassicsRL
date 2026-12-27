@@ -28,6 +28,48 @@ class FireOnReset(gym.Wrapper):
         return observation, info
 
 
+class BreakoutAutoServe(gym.Wrapper):
+    """Retry missed FIRE requests on normal decisions until the ball appears."""
+
+    max_attempts = 16
+
+    def __init__(self, env, *, fire_on_reset):
+        super().__init__(env)
+        self.fire = self.unwrapped.get_action_meanings().index("FIRE")
+        self.fire_on_reset = fire_on_reset
+
+    @staticmethod
+    def _ball_visible(observation):
+        # Only check immediately after FIRE. This strip excludes bricks, walls and paddle.
+        return observation[-1, 40:72, 5:79].any()
+
+    def reset(self, **kwargs):
+        observation, info = self.env.reset(**kwargs)
+        missed = self.fire_on_reset and not self._ball_visible(observation)
+        self.remaining = self.max_attempts - 1 if missed else 0
+        self.lives = self.unwrapped.ale.lives()
+        return observation, info
+
+    def step(self, action):
+        observation, reward, terminated, truncated, info = self.env.step(
+            self.fire if self.remaining else action
+        )
+        if self.remaining:
+            info = {
+                **info,
+                "auto_serve_action": self.fire,
+                "auto_serve_retry": self.remaining < self.max_attempts,
+            }
+            self.remaining = 0 if self._ball_visible(observation) else self.remaining - 1
+        lives = self.unwrapped.ale.lives()
+        if terminated or truncated:
+            self.remaining = 0
+        elif lives < self.lives:
+            self.remaining = self.max_attempts
+        self.lives = lives
+        return observation, reward, terminated, truncated, info
+
+
 def make_env(config: Config, render_mode=None):
     if not config.env_id.startswith("ALE/"):
         raise ValueError("the first implementation supports ALE environments")
@@ -60,7 +102,10 @@ def make_env(config: Config, render_mode=None):
     if config.fire_on_reset:
         env = FireOnReset(env)
     env = gym.wrappers.FrameStackObservation(env, stack_size=4, padding_type="reset")
-    return gym.wrappers.TimeLimit(env, max_episode_steps=config.max_episode_steps)
+    env = gym.wrappers.TimeLimit(env, max_episode_steps=config.max_episode_steps)
+    if config.auto_serve:
+        env = BreakoutAutoServe(env, fire_on_reset=config.fire_on_reset)
+    return env
 
 
 def protocol(config: Config):
@@ -89,5 +134,17 @@ def protocol(config: Config):
             ),
             {"name": "FrameStackObservation", "stack_size": 4, "padding_type": "reset"},
             {"name": "TimeLimit", "max_episode_steps": config.max_episode_steps},
+            *(
+                [
+                    {
+                        "name": "BreakoutAutoServe",
+                        "action": "FIRE",
+                        "retry_until": "ball_visible",
+                        "max_attempts": BreakoutAutoServe.max_attempts,
+                    }
+                ]
+                if config.auto_serve
+                else []
+            ),
         ],
     }
