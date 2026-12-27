@@ -36,6 +36,7 @@ class Config:
     checkpoint_every: int = 25_000
     snapshot_every: int = 100_000
     log_every: int = 1_000
+    auto_serve: bool = False
 
     def __post_init__(self):
         # Dataclasses do not enforce annotations when values come from TOML or checkpoints.
@@ -82,6 +83,8 @@ class Config:
             raise ValueError("batch_size must not exceed replay_capacity")
         if self.device not in {"auto", "cpu", "mps", "cuda"}:
             raise ValueError("device must be auto, cpu, mps, or cuda")
+        if self.auto_serve and self.env_id != "ALE/Breakout-v5":
+            raise ValueError("auto_serve is only supported for ALE/Breakout-v5")
 
     def to_dict(self):
         return asdict(self)

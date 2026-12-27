@@ -6,9 +6,61 @@ versions, and recovery boundaries. Exact machine details, absolute storage paths
 and private development revision links are withheld. Unredacted originals remain private.
 Models, replay, and recordings stay outside the repository.
 
+## Breakout with automatic serving
+
+In the [unassisted pilot](game-content.md#local-breakout-baseline), the agent
+never requested `FIRE` after losing its first life. To test paddle control, we
+gave every policy the same [automatic serve](game-content.md#optional-automatic-serving)
+during evaluation. Both new DQN agents beat both controls on mean score.
+
+| Policy | Validation at 475k | Validation at 500k | Test mean | Test median | Scoreless games / 100 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DQN, seed 1,000,000 | 8.1 | 7.8 | 7.19 | 7 | 0 |
+| DQN, seed 2,000,000 | 14.3 | 7.0 | 10.91 | 10 | 0 |
+| DQN, original seed 0 | 13.6 | 10.8 | 11.47 | 11 | 0 |
+| Always LEFT | — | — | 1.70 | 0 | 58 |
+| Uniform random | — | — | 1.44 | 1 | 29 |
+
+Each run completed 500,000 decisions and 120,001 updates without interruption.
+Every 25,000 decisions we scored the greedy policy on seeds 25,000,000–25,000,009.
+We selected the highest mean, breaking ties in favor of the latest checkpoint.
+All three selections landed at 475,000 steps and were fixed before testing.
+
+![Breakout validation curves and matched test scores](figures/breakout-assisted.png)
+
+Seed 0 trained with one `FIRE` request per lost life. The two new runs also
+retried missed serves. We retested the original selected policy alongside the
+new policies on seeds 28,000,000–28,000,099 with retries enabled for all five.
+The controls requested LEFT or sampled uniformly from the four actions before
+serve overrides. All 500 games ended naturally within 3,000 decisions.
+
+The new runs differed by 3.72 points per game. Seed 2,000,000 also lost more
+than half its validation score in the last 25,000 steps. Two runs with retries
+give limited evidence about training variability. The original run used a
+different training protocol, so these results cannot isolate the effect of retries.
+The [numeric report](experiments/breakout-assisted.json) includes per-game
+returns, checkpoint selections, settings, and source hashes.
+
+### Repeat the two assisted runs
+
+Review [game content and dependencies](game-content.md) first. Training increments
+the reset seed after each episode, so the starting seeds are far apart to keep
+the training games disjoint. These commands compare the new DQNs and random
+actions. Reserve new test seeds for future experiments.
+
+```sh
+for seed in 1000000 2000000; do
+  uv run --locked --extra atari classicsrl train --config configs/breakout-assisted.toml \
+    --seed "$seed" --run "runs/breakout-$seed"
+done
+uv run --locked --extra atari python scripts/compare_prefix.py \
+  runs/breakout-1000000 runs/breakout-2000000 --require-complete --budget 500000 \
+  --device cpu --episodes 100 --seed 28000000 --output runs/breakout-comparison
+```
+
 ## DQN repeatability across training seeds
 
-Vanilla DQN used the same 2M-step recipe and five validation seeds for training
+On Pong, vanilla DQN used the same 2M-step recipe and five validation seeds for training
 seeds 3, 4, and 5. Each trial selected its checkpoint by validation mean and
 locked the selection before evaluating on 50 fresh full games.
 

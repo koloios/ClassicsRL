@@ -49,3 +49,32 @@ class PixelFixture(gym.Env):
 @pytest.fixture
 def pixel_env_factory():
     return PixelFixture
+
+
+@pytest.fixture
+def breakout_env_factory():
+    from classicsrl.envs import BreakoutAutoServe
+
+    class BreakoutFixture(PixelFixture):
+        def reset(self, **kwargs):
+            observation, info = super().reset(**kwargs)
+            observation[:, 50, 42] = 100
+            return observation, info
+
+        @property
+        def ale(self):
+            return self
+
+        def get_action_meanings(self):
+            return ["NOOP", "FIRE"]
+
+        def lives(self):
+            return 2 - (self.steps >= 1) - (self.steps >= 3)
+
+    def make(config, render_mode=None):
+        env = BreakoutFixture(config, render_mode)
+        if config.auto_serve:
+            env = BreakoutAutoServe(env, fire_on_reset=config.fire_on_reset)
+        return env
+
+    return make

@@ -44,9 +44,11 @@ class BreakoutServeTracker:
         self.opportunities = []
         self.pending = None
 
-    def observe(self, action, step, ended):
+    def observe(self, action, step, ended, *, automatic=False):
         if self.pending is not None and action == self.fire_action:
             self.pending["first_fire_step"] = step
+            if automatic:
+                self.pending["auto_serve"] = True
             self.pending = None
         lives = self.ale.lives()
         if lives < self.lives and not ended:
@@ -55,19 +57,23 @@ class BreakoutServeTracker:
         self.lives = lives
 
 
-def breakout_serve_summary(episodes):
+def breakout_serve_summary(episodes, *, auto_serve=False):
     opportunities = [entry for episode in episodes for entry in episode["serve_opportunities"]]
     delays = [
         entry["first_fire_step"] - entry["life_loss_step"]
         for entry in opportunities
         if entry["first_fire_step"] is not None
     ]
-    return {
+    summary = {
         "opportunities": len(opportunities),
         "fire_observed": len(delays),
         "no_fire_observed": len(opportunities) - len(delays),
         "median_fire_delay_steps": median(delays) if delays else None,
     }
+    if auto_serve:
+        summary["automatic_serves"] = sum(event.get("auto_serve", False) for event in opportunities)
+        summary["automatic_retries"] = sum(ep.get("auto_serve_retries", 0) for ep in episodes)
+    return summary
 
 
 def evaluate(
@@ -129,7 +135,7 @@ def evaluate(
                 if breakout
                 else None
             )
-            score, steps = 0.0, 0
+            score, steps, retries = 0.0, 0, 0
             writer = None
             video_path = None
             if record_dir is not None:
@@ -142,14 +148,18 @@ def evaluate(
                     values = None
                     if policy == "greedy" or record_dir is not None:
                         values = action_values(network, observation, device)
-                    action = (
+                    policy_action = (
                         int(values.argmax())
                         if policy == "greedy"
                         else int(rng.integers(env.action_space.n))
                     )
                     if writer is not None:
                         writer.append_data(env.render())
-                    observation, reward, terminated, truncated, _ = env.step(action)
+                    observation, reward, terminated, truncated, info = env.step(policy_action)
+                    action = info.get("auto_serve_action", policy_action)
+                    automatic = "auto_serve_action" in info
+                    retry = info.get("auto_serve_retry", False)
+                    retries += int(retry)
                     if record_dir is not None:
                         append_json(
                             record_dir / f"episode-{number:03d}.jsonl",
@@ -158,6 +168,9 @@ def evaluate(
                                 "time_seconds": steps * config.frame_skip / 60,
                                 "action": action,
                                 "action_name": action_names[action],
+                                "policy_action": policy_action,
+                                "auto_serve": automatic,
+                                "auto_serve_retry": retry,
                                 "action_values": values.tolist(),
                                 "reward": float(reward),
                                 "terminated": bool(terminated),
@@ -167,7 +180,7 @@ def evaluate(
                     score += float(reward)
                     steps += 1
                     if serves is not None:
-                        serves.observe(action, steps, terminated or truncated)
+                        serves.observe(action, steps, terminated or truncated, automatic=automatic)
                     if terminated or truncated:
                         if writer is not None:
                             writer.append_data(env.render())
@@ -185,6 +198,8 @@ def evaluate(
             }
             if serves is not None:
                 episode["serve_opportunities"] = serves.opportunities
+                if config.auto_serve:
+                    episode["auto_serve_retries"] = retries
             results.append(episode)
             if on_episode is not None:
                 on_episode(results[-1])
@@ -201,7 +216,9 @@ def evaluate(
         "action_names": action_names,
     }
     if breakout and all("serve_opportunities" in episode for episode in results):
-        summary["breakout_serve_summary"] = breakout_serve_summary(results)
+        summary["breakout_serve_summary"] = breakout_serve_summary(
+            results, auto_serve=config.auto_serve
+        )
     if record_dir is not None:
         write_json(record_dir / "evaluation.json", summary)
     return summary

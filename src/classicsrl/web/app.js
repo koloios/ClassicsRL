@@ -340,7 +340,9 @@ function updateDecision(force = false, mediaTime = video.currentTime) {
   if (!decision) return;
   const final = index === state.decisions.length;
   text('decision-index', final ? `Final frame · ${number(index)} decisions` : `Decision ${number(index + 1)} / ${number(state.decisions.length)}`);
-  text('chosen-action', final ? 'Last action' : decision.action_name);
+  const actionLabel = decision.auto_serve_retry ? 'FIRE (retry)' :
+    decision.auto_serve ? 'FIRE (auto)' : decision.action_name;
+  text('chosen-action', final ? 'Last action' : actionLabel);
   const values = decision.action_values;
   const names = selectedEvaluation()?.action_names ?? [];
   const min = Math.min(0, ...values), max = Math.max(0, ...values), span = max - min || 1;

@@ -101,6 +101,31 @@ def test_evaluation_does_not_change_torch_or_training_action_rng(pixel_env_facto
     assert network.training
 
 
+def test_breakout_auto_serve_records_fire_in_replay_and_validation(
+    tmp_path, breakout_env_factory, monkeypatch
+):
+    monkeypatch.setattr("classicsrl.training.select_action", lambda *args: 0)
+    config = replace(small_config(), env_id="ALE/Breakout-v5", auto_serve=True)
+    run = tmp_path / "run"
+    result = train(config, run, env_factory=breakout_env_factory)
+    assert result["counters"]["raw_frames"] == 48
+    with np.load(result["snapshot"] / "replay.npz") as replay:
+        np.testing.assert_array_equal(replay["actions"][:12], [0, 1, 0] * 4)
+        np.testing.assert_array_equal(replay["rewards"][:12], [-1, 1, -1] * 4)
+    metadata = json.loads((run / "run.json").read_text())
+    assert metadata["environment"]["wrappers"][-1]["name"] == "BreakoutAutoServe"
+    for line in (run / "evaluations.jsonl").read_text().splitlines():
+        validation = json.loads(line)
+        assert validation["environment"] == metadata["environment"]
+        assert validation["breakout_serve_summary"]["automatic_serves"] == 2
+    with pytest.raises(ValueError, match="auto_serve"):
+        train(replace(config, auto_serve=False, total_steps=16), run, resume=result["snapshot"])
+    del metadata["environment"]["wrappers"][-1]["retry_until"]
+    (run / "run.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="environment protocol"):
+        train(replace(config, total_steps=16), run, resume=result["snapshot"])
+
+
 def test_bad_snapshots_and_copy_recovery(tmp_path, pixel_env_factory):
     run = tmp_path / "run"
     result = train(small_config(), run, env_factory=pixel_env_factory)

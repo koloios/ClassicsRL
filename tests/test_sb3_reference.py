@@ -77,6 +77,26 @@ def paused(reference, config, tmp_path, pixel_env_factory, monkeypatch):
     return captured[0], copied, snapshot, metadata
 
 
+def test_reference_replay_stores_automatic_serves(
+    reference, config, tmp_path, breakout_env_factory, monkeypatch
+):
+    def no_op(*args):
+        return np.zeros(1, dtype=int), np.zeros(1, dtype=int)
+
+    actions = []
+    save = reference.save_reference_snapshot
+
+    def capture(run, model, *args):
+        actions.extend(model.replay_buffer.actions[:8].ravel().tolist())
+        return save(run, model, *args)
+
+    monkeypatch.setattr(reference.DQN, "_sample_action", no_op)
+    monkeypatch.setattr(reference, "save_reference_snapshot", capture)
+    config = replace(config, env_id="ALE/Breakout-v5", auto_serve=True, total_steps=8)
+    reference.train_control(config, tmp_path / "run", env_factory=breakout_env_factory)
+    assert actions == [0, 1, 0, 0, 1, 0, 0, 1]
+
+
 @pytest.mark.parametrize("legacy", [False, True])
 def test_native_state_rng_and_next_update_survive_durable_recovery(
     reference,

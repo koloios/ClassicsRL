@@ -1,0 +1,10 @@
+env_id = "ALE/Breakout-v5"
+device = "cpu"
+auto_serve = true
+total_steps = 500000
+exploration_steps = 75000
+max_episode_steps = 3000
+eval_every = 25000
+eval_episodes = 10
+eval_seed = 25000000
+snapshot_every = 50000

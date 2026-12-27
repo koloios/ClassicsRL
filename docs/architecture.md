@@ -47,6 +47,9 @@ in the resolved settings. Step schedules count agent transitions.
 | `benchmark.toml` | Short throughput check with gradients active |
 | `pong.toml` | Conservative starting recipe with the lower-rate mitigation |
 | `pong-reference-inspired.toml` | Longer experimental recipe used in the 2M trials |
+| `breakout-smoke.toml` | 256-step Breakout pipeline check |
+| `breakout.toml` | 100k-step unassisted Breakout pilot |
+| `breakout-assisted.toml` | 500k-step Breakout runs with [automatic serving](game-content.md#optional-automatic-serving) |
 
 The two Pong recipes differ in several learning settings. The lower rate preserved
 features in the early study; the longer recipe produced one strong policy. Neither
