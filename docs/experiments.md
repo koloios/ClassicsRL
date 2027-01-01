@@ -58,6 +58,61 @@ uv run --locked --extra atari python scripts/compare_prefix.py \
   --device cpu --episodes 100 --seed 28000000 --output runs/breakout-comparison
 ```
 
+## Breakout DQN vs Double DQN
+
+Double DQN averaged **0.51 more points per game** across three training seeds.
+The two repeat trials split the lead and averaged a much smaller advantage
+of 0.18 points. We kept DQN as the default. Our rule for switching required
+Double DQN to win both repeats and show consistently better late training
+stability.
+
+| Training seed | DQN selected | Double DQN selected | Difference | DQN at 500k | Double DQN at 500k |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3,000,000 | 9.49 | 10.67 | +1.18 | 4.53 | 10.67 |
+| 4,000,000 | 9.17 | 8.67 | −0.50 | 9.22 | 9.05 |
+| 5,000,000 | 8.32 | 9.17 | +0.85 | 8.82 | 9.17 |
+| **Mean** | **8.99** | **9.50** | **+0.51** | **7.52** | **9.63** |
+
+Scores are mean test points per game. The difference subtracts DQN from
+Double DQN at the validation-selected checkpoints. Each training seed has
+equal weight. Uniform random scored 1.35 with the same automatic serving.
+
+![Selected and final Breakout scores with validation curves for all six runs](figures/breakout-dqn-comparison.png)
+
+The final checkpoints tell a different story on the first seed. DQN fell
+from 9.49 at 450k to 4.53 at 500k. That run accounts for most of Double
+DQN's 2.11-point final advantage. Across the two repeats the final gap was
+only 0.09 points. Double DQN lost less from peak to final validation on all
+three seeds, but its last five validation scores varied more on both repeats.
+An upward trend also increases that variation.
+
+Logged training averaged 2.85 hours for DQN and 3.63 hours for Double DQN.
+The runs shared CPU resources. These times exclude evaluation and work
+discarded during recovery, so they give only a rough cost comparison.
+
+### Protocol and recovery
+
+For each seed we trained two agents with the
+[assisted config](../configs/breakout-assisted.toml) for 500,000 decisions
+(120,001 updates), changing only the `--double-dqn` flag.
+Every 25,000 decisions we evaluated greedy play on seeds
+25,000,000–25,000,009. We chose the highest mean, breaking ties in favor
+of the latest checkpoint. We retained the original pair's selections and
+locked all selected and final checkpoints before testing on fresh seeds
+30,000,000–30,000,099. Two selections were already final, leaving ten distinct
+learned policies. All 1,100 games including the random control ended naturally.
+
+Double DQN on seed 4,000,000 resumed from a verified 450k snapshot with a
+fresh episode. Only the resumed run's 475k and 500k checkpoints counted
+after recovery. The first seed's selected DQN test resumed after 17 games,
+which replayed identically.
+
+The [numeric report](experiments/breakout-dqn-comparison.json) includes
+per-game scores, validation histories, settings and checkpoint hashes.
+Its paired bootstrap intervals measure uncertainty over test games within
+each pair. Three training seeds leave considerable uncertainty about how
+often either algorithm would win a new trial.
+
 ## DQN repeatability across training seeds
 
 On Pong, vanilla DQN used the same 2M-step recipe and five validation seeds for training
